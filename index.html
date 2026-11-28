@@ -868,16 +868,24 @@ function compHtml(saison, arme) {
   const armeTxt = arme ? arme : 'Épée et sabre';
   let h = edHead('Récapitulatif annuel par compétition') + `<div class="ed-head"><h1 class="ed-title">${esc(saison)}</h1><p class="ed-sub">${esc(armeTxt)}</p></div>`;
   if (!sel.length) return h + '<div class="empty">Aucun résultat pour cette saison.</div>' + edFoot();
-  const g = new Map();   // une compétition = intitulé (unifié) + date
-  sel.forEach(r => { const k = (ckey(r.competition) || 'x') + '|' + (r.date || ''); if (!g.has(k)) g.set(k, []); g.get(k).push(r); });
-  const comps = [...g.values()].map(rs => ({ rs, r0: rs[0], st: stat(rs) })).sort((a, b) => (a.r0.date || '').localeCompare(b.r0.date || ''));
+  // une compétition = même intitulé (unifié) ; elle peut s'étendre sur plusieurs jours (écart ≤ 3 jours entre deux dates)
+  const dayN = d => d ? Math.round(new Date(d + 'T12:00:00').getTime() / 864e5) : 0;
+  const groups = [];
+  sel.slice().sort((a, b) => (a.date || '').localeCompare(b.date || '')).forEach(r => {
+    const k = ckey(r.competition) || 'x';
+    const grp = groups.find(x => x.k === k && Math.abs(dayN(r.date) - x.last) <= 3);
+    if (grp) { grp.rs.push(r); grp.last = Math.max(grp.last, dayN(r.date)); } else groups.push({ k, rs: [r], last: dayN(r.date) });
+  });
+  const comps = groups.map(x => ({ rs: x.rs, r0: x.rs[0], st: stat(x.rs) }));
   const t = stat(sel);
   h += `<div class="ek"><div><b>${comps.length}</b><span class="l">Compétitions</span></div><div><b>${t.n}</b><span class="l">Résultats</span></div><div><b>${t.med}</b><span class="l">Médailles</span><span class="sm">🥇 ${t.g} · 🥈 ${t.s} · 🥉 ${t.b}</span></div><div><b>${t.top8}</b><span class="l">Top 8</span></div><div><b>${t.persons}</b><span class="l">Tireurs engagés</span></div></div>`;
   comps.forEach(c => {
-    const r0 = c.r0, rs = c.rs.slice().sort((a, b) => (+a.place || 999) - (+b.place || 999) || nameSort(a.nom).localeCompare(nameSort(b.nom), 'fr'));
+    const r0 = c.r0, ds = [...new Set(c.rs.map(r => r.date).filter(Boolean))].sort(), multi = ds.length > 1;
+    const rs = c.rs.slice().sort((a, b) => multi ? (a.date || '').localeCompare(b.date || '') || (+a.place || 999) - (+b.place || 999) : (+a.place || 999) - (+b.place || 999) || nameSort(a.nom).localeCompare(nameSort(b.nom), 'fr'));
+    const dTxt = !ds.length ? '' : multi ? `du ${fmtDate(ds[0])} au ${fmtDate(ds[ds.length - 1])}` : fmtDate(ds[0]);
     h += `<div class="comp"><h2>${esc(r0.competition || 'Compétition')}</h2>
-      <div class="det">${[r0.lieu, r0.date ? fmtDate(r0.date) : '', r0.niveau].filter(Boolean).map(esc).join(' · ')} · ${c.st.n} résultat${c.st.n > 1 ? 's' : ''}${c.st.med ? ` · 🥇 ${c.st.g} 🥈 ${c.st.s} 🥉 ${c.st.b}` : ''}</div>
-      <table class="et"><tbody>` + rs.map(r => `<tr><td style="width:96px"><b>${resLabel(r)}</b></td><td>${whoHtml(r)}${r.categorie ? ` <span class="note" style="margin:0">· ${esc(r.categorie)}</span>` : ''}${r.arme ? ' ' + armeIco(r.arme) : ''}${r.type === 'equipe' && r._m && r._m.length ? `<div class="note" style="margin:2px 0 0">👥 ${r._m.map(m => nameHtml(m.n)).join(' · ')}</div>` : ''}</td></tr>`).join('') + '</tbody></table></div>';
+      <div class="det">${[r0.lieu, dTxt, r0.niveau].filter(Boolean).map(esc).join(' · ')} · ${c.st.n} résultat${c.st.n > 1 ? 's' : ''}${c.st.med ? ` · 🥇 ${c.st.g} 🥈 ${c.st.s} 🥉 ${c.st.b}` : ''}</div>
+      <table class="et"><tbody>` + rs.map(r => `<tr>${multi ? `<td class="note" style="width:44px;margin:0">${r.date ? fmtDate(r.date).slice(0, 5) : ''}</td>` : ''}<td style="width:96px"><b>${resLabel(r)}</b></td><td>${whoHtml(r)}${r.categorie ? ` <span class="note" style="margin:0">· ${esc(r.categorie)}</span>` : ''}${r.arme ? ' ' + armeIco(r.arme) : ''}${r.type === 'equipe' && r._m && r._m.length ? `<div class="note" style="margin:2px 0 0">👥 ${r._m.map(m => nameHtml(m.n)).join(' · ')}</div>` : ''}</td></tr>`).join('') + '</tbody></table></div>';
   });
   h += '<p class="note">Compétitions classées par date. Les résultats par équipe sont comptés une fois et rattachés à leurs membres.</p>';
   return h + edFoot();
