@@ -35,7 +35,7 @@ function scopeOf(t) {
 }
 function armeOf(t) { const n = norm(t); return /sabre/.test(n) ? 'Sabre' : /epee/.test(n) ? 'Épée' : /fleuret/.test(n) ? 'Fleuret' : ''; }
 function catOf(t) { const m = norm(t).match(/\b(m ?9|m ?11|m ?13|m ?15|m ?17|m ?20|senior|v ?[1-4]|vet\w*)\b/); return m ? m[1].replace(/\s/g, '').toUpperCase() : ''; }
-function sexeOf(t) { const n = norm(t); return /dames|femme|feminin|\bf\b/.test(n) ? 'Femme' : /hommes?|messieurs|masculin|\bm\b/.test(n) ? 'Homme' : ''; }
+function sexeOf(t) { const n = norm(t); return /dames?|femme|feminin|\bf\b/.test(n) ? 'Femme' : /hommes?|messieurs|masculin|\bm\b/.test(n) ? 'Homme' : ''; }
 
 
 // Plan B : le classement n'est pas un <table> (div/li…) → on part de la cellule « club » et on remonte à la ligne.
@@ -152,7 +152,7 @@ while (queue.length && seen.size < MAX_PAGES) {
       if (h.host !== HOST || /\.(pdf|jpe?g|png|zip|xlsx?)$/i.test(h.pathname)) return;
       const okFiche = /\/fiche-classements\/\d+/.test(h.pathname), okListe = h.pathname.replace(/\/$/, '') === new URL(START).pathname.replace(/\/$/, '');
       if (!okFiche && !okListe) return;
-      if (okFiche) report.fichesTrouvees++;
+      if (okFiche) { report.fichesTrouvees++; h.pathname = h.pathname.replace(/\/$/, ''); h.search = ''; }
       if (!seen.has(h.href)) queue.push([h.href, depth + 1]);
     });
   }

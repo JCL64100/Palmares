@@ -552,7 +552,9 @@ async function loadFfe() {
 }
 function ffeHtml(key) {
   if (!S.ffe || !S.ffe.entries || !S.ffe.entries.length) return '';
-  const tk = tkey(String(key).split('|')[1] || ''), es = S.ffe.entries.filter(e => e.tkey === tk);
+  const tk = tkey(String(key).split('|')[1] || '').split(/[\s-]+/).filter(Boolean);
+  // tolérant : chaque mot du palmarès doit se retrouver dans le nom FFE (mot identique, ou préfixe ≥3 lettres : Fred → Frédéric ; Horace Opinel → PEYCRU OPINEL Horace)
+  const es = S.ffe.entries.filter(e => { const f = String(e.tkey || '').split(' '); return tk.length >= 2 && tk.every(t => f.some(w => w === t || (t.length >= 3 && w.startsWith(t)))); });
   if (!es.length) return '';
   const SC = { international: 'International', national: 'National', regional: 'Régional', departemental: 'Départemental' };
   const ord = { international: 0, national: 1, regional: 2, departemental: 3 };
