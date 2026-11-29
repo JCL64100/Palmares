@@ -1000,9 +1000,9 @@ function perfChart(key) {
   let sel = seasons.filter(x => S.pf.seasons.has(x)); if (!sel.length) sel = [seasons[seasons.length - 1]];
   const rows = all.filter(r => sel.includes(seasonOf(r)));
   const chips = `<div class="pchips">${seasons.map(x => `<button data-act="pseason" data-s="${esc(x)}" class="${sel.includes(x) ? 'on' : ''}">${esc(x)}</button>`).join('')}${seasons.length > 1 ? `<button data-act="pseason" data-s="*" class="${sel.length === seasons.length ? 'on' : ''}">Toutes</button>` : ''}</div>`;
-  const n = rows.length, L = 110, R = 24, T = 30, B = 112, ph = 190;
+  const n = rows.length, L = 130, R = 24, T = 30, B = 150, ph = 190;
   const step = Math.max(58, Math.min(120, 640 / Math.max(n, 1))), W = Math.max(760, L + R + n * step), pw = W - L - R, H = T + ph + B;
-  const maxW = Math.max(1, ...rows.map(perfW)), mag = Math.pow(10, Math.floor(Math.log10(maxW))), stepY = [1, 2, 2.5, 5, 10].map(k => k * mag / 2 * 1).find(v => maxW / v <= 6) || mag * 2;
+  const maxW = Math.max(1, ...rows.map(perfW)), stepY = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000].find(v => maxW / v <= 6) || 1000;
   const topY = Math.ceil(maxW * 1.08 / stepY) * stepY, yOf = v => T + ph - Math.min(v, topY) / topY * ph;
   let g = `<svg viewBox="0 0 ${W} ${H}" style="min-width:${W}px;width:100%" class="pchart" role="img" aria-label="Évolution des performances par compétition">`;
   Array.from({ length: Math.floor(topY / stepY) + 1 }, (_, i) => i * stepY).forEach(v => { const y = yOf(v); g += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="#eadfcc"/><text x="${L - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="#999">${v}</text>`; });
@@ -1027,8 +1027,11 @@ function perfChart(key) {
       ? `<polygon points="${x},${y - 7} ${x + 7},${y} ${x},${y + 7} ${x - 7},${y}" fill="${fill}" stroke="#7a1236" stroke-width="2"/>`
       : `<circle cx="${x}" cy="${y}" r="6" fill="${fill}" stroke="#7a1236" stroke-width="2"/>`;
     g += `<text x="${x}" y="${y - 11}" text-anchor="middle" font-size="11" font-weight="bold" fill="#7a1236">${est ? '≈' : ''}${p === 1 ? '1er' : p + 'e'}</text></g>`;
-    const lab = (r.date ? fmtDate(r.date).slice(0, 5) + ' · ' : '') + String(r.competition || '').replace(/^(Circuit|Championnats?|Tournoi|Open|Épreuve)\s+/i, '').slice(0, 18);
-    g += `<text transform="translate(${x + 4},${T + ph + 14}) rotate(-38)" text-anchor="end" font-size="11" fill="#555">${esc(lab)}</text>`;
+    // libellé complet : date puis intitulé de la compétition, coupé sur 2 lignes au maximum
+    const words = String(r.competition || '').split(/\s+/).filter(Boolean), lines = [''];
+    words.forEach(w => { const cur = lines[lines.length - 1]; if (!cur || (cur + ' ' + w).length <= 24 || lines.length >= 2) lines[lines.length - 1] = cur ? cur + ' ' + w : w; else lines.push(w); });
+    if (lines[1] && lines[1].length > 30) lines[1] = lines[1].slice(0, 29) + '…';
+    g += `<text transform="translate(${x + 4},${T + ph + 14}) rotate(-38)" text-anchor="end" font-size="11" fill="#555"><tspan x="0" font-weight="bold">${esc(r.date ? fmtDate(r.date).slice(0, 5) : '')}</tspan>${lines.map(l => `<tspan x="0" dy="13">${esc(l)}</tspan>`).join('')}</text>`;
   });
   g += '</svg>';
   const sc = rows.map(perfW), best = rows[sc.indexOf(Math.max(...sc))];
