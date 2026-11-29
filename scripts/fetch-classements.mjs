@@ -14,17 +14,17 @@ const tkey = s => norm(s).split(' ').sort().join(' ');
 const clean = s => String(s || '').replace(/\s+/g, ' ').trim();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-async function get(url) {
+async function get(url, init = {}) {
   for (let i = 0; i < 3; i++) {
     try {
-      const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', 'Accept-Language': 'fr-FR,fr;q=0.9', 'Accept': 'text/html,application/xhtml+xml' }, redirect: 'follow' });
+      const r = await fetch(url, { ...init, headers: { ...(init.headers || {}), 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', 'Accept-Language': 'fr-FR,fr;q=0.9', 'Accept': 'text/html,application/xhtml+xml' }, redirect: 'follow' });
       if (!r.ok) { if (r.status === 404) return null; throw new Error('HTTP ' + r.status); }
       return await r.text();
     } catch (e) { if (i === 2) { report.errors.push(url + ' : ' + e.message); return null; } await sleep(1500); }
   }
 }
 
-const report = { date: new Date().toISOString(), pages: 0, pagesAvecTableau: 0, lignesClub: 0, errors: [], listes: [], exemplesEntetes: [], echantillons: [], htmlAutour: [], clubDansHtml: 0, fichesTrouvees: 0 };
+const report = { date: new Date().toISOString(), pages: 0, pagesAvecTableau: 0, lignesClub: 0, errors: [], listes: [], exemplesEntetes: [], echantillons: [], htmlAutour: [], formulaire: [], clubDansHtml: 0, fichesTrouvees: 0 };
 
 function scopeOf(t) {
   const n = norm(t);
@@ -63,10 +63,28 @@ function parseGeneric($) {
   return out;
 }
 
+// Structure réelle du site FFE : .section__table-row > .row__title > ul > li (Rang, Nom, Prénom, Club, Points)
+function parseRows($) {
+  const head = $('.section__table-head ul li').toArray().map(l => norm($(l).text()));
+  const ix = (re, d) => { const i = head.findIndex(h => re.test(h)); return i >= 0 ? i : d; };
+  const iR = ix(/^rang/, 0), iN = ix(/^nom/, 1), iP = ix(/^prenom/, 2), iC = ix(/^club/, 3), iPt = ix(/^point/, 4);
+  const all = [], found = [];
+  $('.section__table-row').each((_, r) => {
+    const li = $(r).find('.row__title ul > li').toArray().map(l => { const c = $(l).clone(); c.find('span').remove(); return clean(c.text()); });
+    if (li.length < 4) return;
+    const rang = parseInt(li[iR], 10); if (!rang) return;
+    all.push(rang);
+    if (!CLUB.test(li[iC] || '')) return;
+    const pts = parseFloat(String(li[iPt] || '').replace(/\s/g, '').replace(',', '.'));
+    found.push({ nom: clean((li[iN] || '') + ' ' + (li[iP] || '')), club: li[iC], rang, points: isNaN(pts) ? null : pts });
+  });
+  return { nrows: all.length, found };
+}
+
 function parsePage(html, url) {
   const $ = cheerio.load(html);
   const title = clean($('h1').first().text()) || clean($('title').text());
-  const found = [];
+  const pr = parseRows($), found = pr.found.slice();
   $('table').each((_, tb) => {
     const rows = $(tb).find('tr').toArray().map(tr => $(tr).children('th,td').toArray().map(c => clean($(c).text())));
     if (rows.length < 2) return;
@@ -90,7 +108,7 @@ function parsePage(html, url) {
     }
   });
   if (!found.length) found.push(...parseGeneric($));
-  return { title, found };
+  return { title, found, nrows: pr.nrows, $ };
 }
 
 const seen = new Set(), queue = [[START, 0]], entries = [];
@@ -100,11 +118,26 @@ while (queue.length && seen.size < MAX_PAGES) {
   const html = await get(url); if (!html) continue;
   report.pages++;
   if (report.echantillons.length < 4 && (url === START || /fiche-classements/.test(url))) { const $d = cheerio.load(html); report.echantillons.push({ url, longueur: html.length, titre: clean($d('title').text()), tables: $d('table').length, liensFiche: (html.match(/fiche-classements\/\d+/g) || []).length, debut: clean($d('body').text()).slice(0, 300) }); }
-  const { title, found } = parsePage(html, url);
+  const pg = parsePage(html, url), title = pg.title, found = pg.found;
+  if (/fiche-classements\/\d+/.test(url)) {
+    // filtre club du site : on redemande la liste filtrée sur Biarritz (au cas où la page ne livre qu'une partie des lignes)
+    const opt = pg.$('option').filter((_, o) => CLUB.test(pg.$(o).text())).first();
+    if (opt.length) {
+      const sel = opt.closest('select'), form = sel.closest('form'), name = sel.attr('name'), val = opt.attr('value');
+      const method = (form.attr('method') || 'get').toUpperCase();
+      let fu = new URL(form.attr('action') || url, url); let fr = null;
+      if (method === 'GET') { fu.searchParams.set(name, val); fr = await get(fu.href); }
+      else fr = await get(fu.href, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ [name]: val }).toString() });
+      const f2 = fr ? parseRows(cheerio.load(fr)) : { nrows: 0, found: [] };
+      const have = new Set(found.map(f => f.rang + '|' + tkey(f.nom)));
+      for (const f of f2.found) if (!have.has(f.rang + '|' + tkey(f.nom))) found.push(f);
+      if (report.formulaire.length < 4) report.formulaire.push({ url, method, action: form.attr('action') || '', champ: name, valeur: val, lignesSansFiltre: pg.nrows, lignesAvecFiltre: f2.nrows, clubSansFiltre: pg.found.length, clubAvecFiltre: f2.found.length });
+    }
+  }
   if (/fiche-classements/.test(url)) {
     const m = html.search(CLUB);
     if (m >= 0) report.clubDansHtml++;
-    if (report.htmlAutour.length < 3 && (m >= 0 || report.htmlAutour.length < 1)) { const i = m >= 0 ? m : Math.max(0, html.search(/Points/i)); report.htmlAutour.push({ url, trouveClub: m >= 0, extrait: html.slice(Math.max(0, i - 700), i + 500) }); }
+    if (report.htmlAutour.length < 3 && (m >= 0 || report.htmlAutour.length < 1)) { const r0 = html.indexOf('section__table-rows'), i = r0 >= 0 ? r0 : (m >= 0 ? m : 0); report.htmlAutour.push({ url, trouveClub: m >= 0, extrait: html.slice(Math.max(0, i - 200), i + 1200) }); }
   }
   if (found.length) {
     const liste = { url, title, scope: scopeOf(title + ' ' + url), arme: armeOf(title + ' ' + url), cat: catOf(title), sexe: sexeOf(title) };
