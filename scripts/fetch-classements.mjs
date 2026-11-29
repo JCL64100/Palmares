@@ -17,14 +17,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function get(url) {
   for (let i = 0; i < 3; i++) {
     try {
-      const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (palmares-bo-escrime; veille classements)', 'Accept-Language': 'fr' }, redirect: 'follow' });
+      const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', 'Accept-Language': 'fr-FR,fr;q=0.9', 'Accept': 'text/html,application/xhtml+xml' }, redirect: 'follow' });
       if (!r.ok) { if (r.status === 404) return null; throw new Error('HTTP ' + r.status); }
       return await r.text();
     } catch (e) { if (i === 2) { report.errors.push(url + ' : ' + e.message); return null; } await sleep(1500); }
   }
 }
 
-const report = { date: new Date().toISOString(), pages: 0, pagesAvecTableau: 0, lignesClub: 0, errors: [], listes: [], exemplesEntetes: [] };
+const report = { date: new Date().toISOString(), pages: 0, pagesAvecTableau: 0, lignesClub: 0, errors: [], listes: [], exemplesEntetes: [], echantillons: [], fichesTrouvees: 0 };
 
 function scopeOf(t) {
   const n = norm(t);
@@ -49,7 +49,7 @@ function parsePage(html, url) {
     const head = hi >= 0 ? rows[hi] : [];
     if (report.exemplesEntetes.length < 8 && head.length) report.exemplesEntetes.push({ url, title, head });
     const col = re => head.findIndex(c => re.test(norm(c)));
-    let cRang = col(/^(rang|cl|clt|place|classement|n)$|^cl\b/), cNom = col(/nom|tireur|escrimeur/), cClub = col(/club|structure/), cPts = col(/point|pts/);
+    let cRang = col(/^(rang|cl|clt|place|classement|n)$|^cl\b/), cNom = col(/^nom$|^nom |tireur|escrimeur/), cPre = col(/^prenom/), cClub = col(/club|structure/), cPts = col(/point|pts/);
     if (cRang < 0) cRang = 0;
     for (const r of rows.slice(hi + 1)) {
       if (!r.some(c => CLUB.test(c))) continue;
@@ -58,6 +58,7 @@ function parsePage(html, url) {
       const rang = parseInt(String(r[cRang]).replace(/[^\d]/g, ''), 10);
       let pts = cPts >= 0 ? r[cPts] : [...r].reverse().find(c => /^\d+([.,]\d+)?$/.test(c));
       pts = pts == null ? null : parseFloat(String(pts).replace(',', '.'));
+      if (nom && cPre >= 0 && r[cPre]) nom = nom + ' ' + r[cPre];
       if (!nom || !rang) continue;
       found.push({ nom, club, rang, points: isNaN(pts) ? null : pts });
     }
@@ -71,19 +72,22 @@ while (queue.length && seen.size < MAX_PAGES) {
   if (seen.has(url)) continue; seen.add(url);
   const html = await get(url); if (!html) continue;
   report.pages++;
+  if (report.echantillons.length < 4 && (url === START || /fiche-classements/.test(url))) { const $d = cheerio.load(html); report.echantillons.push({ url, longueur: html.length, titre: clean($d('title').text()), tables: $d('table').length, liensFiche: (html.match(/fiche-classements\/\d+/g) || []).length, debut: clean($d('body').text()).slice(0, 300) }); }
   const { title, found } = parsePage(html, url);
   if (found.length) {
     const liste = { url, title, scope: scopeOf(title + ' ' + url), arme: armeOf(title + ' ' + url), cat: catOf(title), sexe: sexeOf(title) };
     report.listes.push({ ...liste, lignes: found.length });
     for (const f of found) { entries.push({ ...liste, ...f, tkey: tkey(f.nom) }); report.lignesClub++; }
   }
-  if (depth < 3) {
+  if (depth < 2) {
     const $ = cheerio.load(html);
     $('a[href]').each((_, a) => {
       let h; try { h = new URL($(a).attr('href'), url); } catch { return; }
       h.hash = '';
       if (h.host !== HOST || /\.(pdf|jpe?g|png|zip|xlsx?)$/i.test(h.pathname)) return;
-      if (!/classement|ranking|rank/i.test(h.pathname + h.search + ' ' + $(a).text())) return;
+      const okFiche = /\/fiche-classements\/\d+/.test(h.pathname), okListe = h.pathname.replace(/\/$/, '') === new URL(START).pathname.replace(/\/$/, '');
+      if (!okFiche && !okListe) return;
+      if (okFiche) report.fichesTrouvees++;
       if (!seen.has(h.href)) queue.push([h.href, depth + 1]);
     });
   }
