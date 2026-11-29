@@ -296,7 +296,8 @@ body.ed-open{overflow:hidden}
     </div>
 
     <div class="row2">
-      <div class="fg"><label for="mRes">Résultat en texte (facultatif)</label><input id="mRes" placeholder="ex. Top 20, qualifiée…"></div>
+      <div class="fg"><label for="mRes">Résultat en texte (facultatif)</label><input id="mRes" placeholder="ex. Top 20, qualifiée… · « Surclassée » donne un bonus"></div>
+      <div class="fg"><label for="mPart">Participants (facultatif)</label><input id="mPart" type="number" min="2" placeholder="ex. 74 (améliore l'indice)"></div>
       <div class="fg"><label for="mSaison">Saison</label><input id="mSaison" list="dlSaisons" required pattern="\d{4}/\d{4}" title="Format : 2025/2026" placeholder="ex. 2025/2026"><datalist id="dlSaisons"></datalist></div>
     </div>
 
@@ -752,6 +753,7 @@ function openForm(id) {
   $('mDate').value = r ? r.date : new Date().toISOString().slice(0, 10);
   $('mPlace').value = r ? (r.place ?? '') : '';
   $('mRes').value = r ? (r.resultat || '') : '';
+  $('mPart').value = r && r.participants ? r.participants : '';
   $('mSaison').value = r ? (r.saison || seasonFromDate(r.date)) : seasonFromDate($('mDate').value);
   S.autoS = r ? (r.date ? seasonFromDate(r.date) : '') : seasonFromDate($('mDate').value);
   $('mComp').value = r ? r.competition : '';
@@ -789,9 +791,23 @@ async function uploadPhoto(file) {
 }
 
 /* ---------- éditions : bilan de saison / fiche tireur ---------- */
-// Indice de performance : classement × niveau de la compétition (1er d'un National = 100)
-const NIV_F = { 'Départemental': .4, 'Régional': .7, 'National': 1, 'International': 1.3 };
-const placePts = p => !(p > 0) ? 0 : p === 1 ? 100 : p === 2 ? 80 : p === 3 ? 65 : Math.max(10, 60 - (p - 4) * 4);
+/* Indice de performance = % de tireurs battus × coefficient du niveau × bonus de surclassement (arrondi à l'entier inférieur)
+   · % battus = (N − place) / (N − 1) × 100, N = participants (champ, ou « sur N » dans le texte, ou effectif type du niveau)
+   · coefficient : départemental 0,5 · régional 1 · national 2 · international 3
+   · surclassement : +15 % par catégorie d'écart (jeunes : classe d'âge supérieure ; vétérans : classe inférieure ; seniors : aucun) */
+const COEF_NIV = { 'Départemental': 0.5, 'Régional': 1, 'National': 2, 'International': 3 };
+const NIV_F = COEF_NIV;
+const EFFECTIF_TYPE = { 'Départemental': 20, 'Régional': 40, 'National': 100, 'International': 150 };
+const EFFECTIF_EQUIPES = { 'Départemental': 6, 'Régional': 12, 'National': 32, 'International': 40 };
+const BONUS_SURCL = 0.15;
+const CAT_JEUNES = ['M9', 'M11', 'M13', 'M15', 'M17', 'M20', 'Senior'];
+/* rang d'âge : M9…M20 = 0…5 · Senior = 6 · V1…V4 = 7…10 · -1 si inconnu (ex. « Vétéran » sans numéro) */
+const catRank = c => {
+  const t = norm(c); let m = t.match(/^m\s?(\d+)/); if (m) return CAT_JEUNES.indexOf('M' + m[1]);
+  if (/^sen/.test(t)) return 6;
+  m = t.match(/^v(?:et\w*)?\s?([1-4])\b/); return m ? 6 + +m[1] : -1;
+};
+const placePts = p => !(p > 0) ? 0 : p === 1 ? 100 : p === 2 ? 80 : p === 3 ? 65 : Math.max(10, 60 - (p - 4) * 4);   // ancien barème (conservé pour mémoire)
 /* place de référence : la place saisie ; à défaut, le tour d'élimination (« éliminé en 1/16 de finale » = tableau de 32,
    perdants classés 17e à 32e) donne la place médiane du tour : 1/16 → 25e, 1/8 → 13e, quart → 7e, demi → 4e */
 function pseudoPlace(txt) {
@@ -805,7 +821,39 @@ function pseudoPlace(txt) {
   return 0;
 }
 const effPlace = r => +r.place > 0 ? +r.place : pseudoPlace(r.resultat);
-const perfScore = r => Math.round(placePts(effPlace(r)) * (NIV_F[r.niveau] || .5));
+function fieldSize(r) {
+  const n = parseInt(r.participants, 10); if (n > 1) return n;
+  const m = norm(r.resultat).match(/sur\s*(\d+)/); if (m && +m[1] > 1) return +m[1];
+  return (r.type === 'equipe' ? EFFECTIF_EQUIPES : EFFECTIF_TYPE)[r.niveau] || 30;
+}
+let _ownCat = null;
+function ownCatInfo(r) {   // par tireur et par saison : plus jeune catégorie (jeunes/seniors) et plus âgée des catégories vétérans
+  if (!_ownCat || _ownCat.n !== S.data.length) {
+    _ownCat = { n: S.data.length, m: new Map() };
+    S.data.forEach(x => {
+      if (x.type === 'equipe') return; const c = catRank(x.categorie); if (c < 0) return;
+      const k = kOf(x) + '|' + seasonOf(x), o = _ownCat.m.get(k) || { min: 99, vet: 0 };
+      if (c < 99) o.min = Math.min(o.min, c); if (c >= 7) o.vet = Math.max(o.vet, c);
+      _ownCat.m.set(k, o);
+    });
+  }
+  return _ownCat.m.get(kOf(r) + '|' + seasonOf(r));
+}
+/* surclassement : avant Senior, tirer dans une classe d'âge supérieure (M15 pour un M13) ;
+   vétérans (V1…V4), tirer dans une classe d'âge inférieure (V1 pour un V2) ; pas de surclassement pour les seniors */
+function surclassSteps(r) {
+  if (r.type === 'equipe') return 0;
+  const c = catRank(r.categorie), o = ownCatInfo(r);
+  let st = 0;
+  if (c >= 0 && o) {
+    if (o.vet) st = c >= 6 ? Math.max(0, o.vet - c) : 0;
+    else st = Math.max(0, c - o.min);
+  }
+  if (!st && /surclass/.test(norm(r.resultat))) st = 1;
+  return Math.min(st, 3);
+}
+const perfBase = r => { const p = effPlace(r); if (!(p > 0)) return 0; const N = Math.max(fieldSize(r), p, 2); return (N - p) / (N - 1) * 100; };
+const perfScore = r => Math.floor(perfBase(r) * (COEF_NIV[r.niveau] ?? 1) * (1 + BONUS_SURCL * surclassSteps(r)));
 const prevSeason = s => { const m = /^(\d{4})\/(\d{4})$/.exec(s || ''); return m ? (m[1] - 1) + '/' + (m[2] - 1) : ''; };
 const byPerf = (a, b) => perfScore(b) - perfScore(a) || a.date.localeCompare(b.date);
 const todayFr = () => new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -881,7 +929,7 @@ function bilanHtml(saison, arme) {
     h += '<h2>À l\'honneur</h2><div class="hon">' + hl.map(([k, o]) =>
       `<div><span>${nameHtml(S.persons.get(k))}</span><span>${o.g ? '🥇 ' + o.g + ' ' : ''}${o.s ? '🥈 ' + o.s + ' ' : ''}${o.b ? '🥉 ' + o.b : ''}</span></div>`).join('') + '</div>';
   }
-  h += `<p class="note">Les performances sont classées selon un indice combinant le classement obtenu et le niveau de la compétition. Les résultats par équipe sont comptés une fois dans les totaux du club et attribués à chacun de leurs membres.</p>`;
+  h += `<p class="note">Les performances sont classées selon un indice combinant la part de tireurs battus, le niveau de la compétition et un bonus de surclassement. Les résultats par équipe sont comptés une fois dans les totaux du club et attribués à chacun de leurs membres.</p>`;
   return h + edFoot();
 }
 
@@ -957,7 +1005,7 @@ function clubHtml(arme) {
   const hl = [...hon.entries()].sort((a, b) => (b[1].g * 3 + b[1].s * 2 + b[1].b) - (a[1].g * 3 + a[1].s * 2 + a[1].b) || nameSort(S.persons.get(a[0])).localeCompare(nameSort(S.persons.get(b[0])), 'fr')).slice(0, 10);
   if (hl.length) h += '<h2>Les plus titrés sur la période</h2><div class="hon">' + hl.map(([k, o]) =>
     `<div><span>${nameHtml(S.persons.get(k))}</span><span>${o.g ? '🥇 ' + o.g + ' ' : ''}${o.s ? '🥈 ' + o.s + ' ' : ''}${o.b ? '🥉 ' + o.b : ''}</span></div>`).join('') + '</div>';
-  h += '<p class="note">Les résultats par équipe sont comptés une fois dans les totaux du club et attribués à chacun de leurs membres. L\'indice combine le classement obtenu et le niveau de la compétition (courbe : meilleur indice de la saison).</p>';
+  h += '<p class="note">Les résultats par équipe sont comptés une fois dans les totaux du club et attribués à chacun de leurs membres. L\'indice combine la part de tireurs battus, le niveau de la compétition et un éventuel bonus de surclassement (courbe : meilleur indice de la saison).</p>';
   return h + edFoot();
 }
 
@@ -976,17 +1024,15 @@ function chartSaisons(list) {
     cols.forEach(([k, c]) => { const hgt = x.st[k] * unit; if (hgt > 0) { y -= hgt; s += `<rect x="${cx - bw / 2}" y="${y}" width="${bw}" height="${hgt}" fill="${c}" stroke="#fff" stroke-width="1"/>`; } });
     s += `<text x="${cx}" y="${H - 16}" text-anchor="middle" font-size="12" fill="#555">${esc(shortSeason(x.season))}</text>`;
   });
-  const pts = list.map((x, i) => [L + step * (i + .5), T + ph - Math.min(x.score, 130) / 130 * ph, x.score]);
+  const scMax = Math.max(100, ...list.map(x => x.score));
+  const pts = list.map((x, i) => [L + step * (i + .5), T + ph - x.score / scMax * ph, x.score]);
   if (pts.length > 1) s += `<polyline points="${pts.map(p => p[0] + ',' + p[1]).join(' ')}" fill="none" stroke="#7a1236" stroke-width="2.2"/>`;
   pts.forEach(p => { if (p[2] > 0) s += `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#fff" stroke="#7a1236" stroke-width="2"/><text x="${p[0]}" y="${p[1] - 10}" text-anchor="middle" font-size="11" font-weight="bold" fill="#7a1236">${p[2]}</text>`; });
   return s + '</svg><div class="legend"><span><i style="background:#c9a227"></i>Or</span><span><i style="background:#b4b6b9"></i>Argent</span><span><i style="background:#b0713a"></i>Bronze</span><span><i style="background:#7a1236;border-radius:50%"></i>Indice de performance (ligne)</span></div>';
 }
 
-/* coefficient du niveau pour le graphique d'évolution (modifiable) : régional = 1 (référence),
-   national ×2, international ×3, départemental ×0,8 ; le résultat est arrondi à l'entier inférieur */
-const COEF_NIV = { 'Départemental': 0.8, 'Régional': 1, 'National': 2, 'International': 3 };
 const coefTxt1 = n => String(COEF_NIV[n] ?? 1).replace('.', ',');
-const perfW = r => Math.floor(placePts(effPlace(r)) * (COEF_NIV[r.niveau] ?? 1));
+const perfW = perfScore;
 /* évolution de l'indice de performance, compétition par compétition, pour un tireur / une équipe (saisons au choix) */
 S.pf = { key: '', seasons: new Set() };
 function perfChart(key) {
@@ -1021,7 +1067,7 @@ function perfChart(key) {
   const MED = { 1: '#c9a227', 2: '#b4b6b9', 3: '#b0713a' };
   rows.forEach((r, i) => {
     const x = xs[i], y = ys[i], p = effPlace(r), est = !(+r.place > 0), sc = perfW(r), fill = MED[p] || '#fff';
-    const tip = `${r.competition || ''} · ${fmtDate(r.date)} · ${r.niveau || ''} · ${r.arme || ''} · place ${est ? '≈ ' : ''}${p}${est ? ' (' + (r.resultat || '') + ')' : ''} · niveau ×${coefTxt1(r.niveau)} · indice pondéré ${sc}${r.type === 'equipe' && isPerson(key) ? ' · par équipe' : ''}`;
+    const tip = `${r.competition || ''} · ${fmtDate(r.date)} · ${r.niveau || ''} · ${r.arme || ''} · place ${est ? '≈ ' : ''}${p}${est ? ' (' + (r.resultat || '') + ')' : ''} · sur ${fieldSize(r)}${(parseInt(r.participants, 10) > 1 || /sur\s*\d+/.test(norm(r.resultat))) ? '' : ' (effectif type)'} · niveau ×${coefTxt1(r.niveau)}${surclassSteps(r) ? ' · surclassé +' + Math.round(surclassSteps(r) * BONUS_SURCL * 100) + ' %' : ''} · indice ${sc}${r.type === 'equipe' && isPerson(key) ? ' · par équipe' : ''}`;
     g += `<g><title>${esc(tip)}</title>`;
     g += (r.type === 'equipe')
       ? `<polygon points="${x},${y - 7} ${x + 7},${y} ${x},${y + 7} ${x - 7},${y}" fill="${fill}" stroke="#7a1236" stroke-width="2"/>`
@@ -1038,7 +1084,7 @@ function perfChart(key) {
   const avg = Math.round(sc.reduce((a, b) => a + b, 0) / sc.length);
   const sum = `<p class="psum">${n} compétition${n > 1 ? 's' : ''} · indice pondéré moyen <b>${avg}</b> · meilleure performance <b>${Math.max(...sc)}</b> (${esc(best.competition || '')}, ${fmtDate(best.date)})</p>`;
   const leg = '<div class="legend"><span><i style="background:#c9a227;border-radius:50%"></i>Or</span><span><i style="background:#b4b6b9;border-radius:50%"></i>Argent</span><span><i style="background:#b0713a;border-radius:50%"></i>Bronze</span><span><i style="background:#fff;border:2px solid #7a1236;border-radius:50%"></i>Autre place</span><span>◆ résultat par équipe</span><span>≈ place estimée d\'après le tour d\'élimination</span></div>';
-  const coefTxt = `<div class="legend"><span>Indice pondéré = points du classement × coefficient du niveau : Départemental ×${coefTxt1('Départemental')} · Régional ×${coefTxt1('Régional')} · National ×${coefTxt1('National')} · International ×${coefTxt1('International')} (arrondi à l\'entier inférieur)</span></div>`;
+  const coefTxt = `<div class="legend"><span>Indice = % de tireurs battus × niveau (Départemental ×${coefTxt1('Départemental')} · Régional ×${coefTxt1('Régional')} · National ×${coefTxt1('National')} · International ×${coefTxt1('International')}) × bonus de surclassement (+15 % par catégorie) · arrondi à l\'entier inférieur</span></div>`;
   return `<div class="pcard"><h3>Évolution des performances par compétition</h3>${chips}<div class="pscroll">${g}</div>${leg}${coefTxt}${sum}</div>`;
 }
 
@@ -1078,7 +1124,7 @@ function ficheHtml(key) {
         <td>${resLabel(x.best)}<div class="note" style="margin:2px 0 0">${[x.best.competition, x.best.niveau].filter(Boolean).map(esc).join(' · ')}${x.best.type === 'equipe' && person ? ' · par équipe' : ''}${x.best.arme ? ' · ' + armeIco(x.best.arme) : ''}</div></td>
         <td class="c"><b>${x.score}</b></td><td class="c">${ev}</td></tr>`;
     }).join('') + '</tbody></table>';
-  h += '<p class="note">Indice de performance : combine le classement et le niveau de la compétition (1er d\'un championnat national = 100 ; international ×1,3 ; régional ×0,7 ; départemental ×0,4). La flèche compare l\'indice de la meilleure performance à celui de la saison précédente.</p>';
+  h += '<p class="note">Indice de performance : % de tireurs battus × niveau de la compétition (départemental ×0,5 ; régional ×1 ; national ×2 ; international ×3) × bonus de surclassement (+15 % par catégorie : classe d\'âge supérieure avant Senior, inférieure chez les vétérans). 1er d\'un national = 200. La flèche compare l\'indice de la meilleure performance à celui de la saison précédente.</p>';
 
   const top = rows.filter(r => perfScore(r) > 0).sort(byPerf).slice(0, 5);
   if (top.length) {
@@ -1228,7 +1274,7 @@ $('form').addEventListener('submit', async e => {
     type, nom: type === 'equipe' ? $('mNom').value.trim() : fmtName($('mNom').value), sexe: $('mSexe').value, arme: $('mArme').value,
     date: $('mDate').value, lieu: resolveField('lieu', $('mLieu').value), competition: resolveField('competition', $('mComp').value),
     niveau: $('mNiveau').value, place: parseInt($('mPlace').value, 10) || '',
-    resultat: $('mRes').value.trim(), saison: $('mSaison').value.trim(),
+    resultat: $('mRes').value.trim(), participants: parseInt($('mPart').value, 10) || '', saison: $('mSaison').value.trim(),
     categorie: $('mCat').value.trim(), membres: type === 'equipe' ? S.mem.join(', ') : '',
     photo: S.photo
   };
