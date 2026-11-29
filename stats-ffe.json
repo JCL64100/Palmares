@@ -1,0 +1,33 @@
+{
+ "date": "2026-11-29",
+ "fichesLues": 448,
+ "fichesSansLigne": 53,
+ "plusLongueListe": 1448,
+ "tousClassements": {
+  "tireurs": 9034,
+  "parNombreDeClassements": {
+   "1": 4869,
+   "2": 2469,
+   "3": 897,
+   "4": 481,
+   "5": 221,
+   "6": 59,
+   "7": 24,
+   "8": 11,
+   "9": 2,
+   "12": 1
+  }
+ },
+ "classementsNationauxSeulement": {
+  "tireurs": 7368,
+  "parNombreDeClassements": {
+   "1": 4987,
+   "2": 1652,
+   "3": 550,
+   "4": 132,
+   "5": 38,
+   "6": 8,
+   "7": 1
+  }
+ }
+}
