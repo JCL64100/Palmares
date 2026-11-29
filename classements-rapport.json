@@ -1,8 +1,8 @@
 {
- "date": "2026-11-29T14:59:51.217Z",
- "pages": 800,
+ "date": "2026-11-29T15:29:51.209Z",
+ "pages": 450,
  "pagesAvecTableau": 0,
- "lignesClub": 80,
+ "lignesClub": 40,
  "errors": [],
  "listes": [
   {
@@ -11,7 +11,7 @@
    "scope": "national",
    "arme": "Épée",
    "cat": "M17",
-   "sexe": "",
+   "sexe": "Femme",
    "lignes": 3
   },
   {
@@ -38,7 +38,7 @@
    "scope": "national",
    "arme": "Épée",
    "cat": "SENIOR",
-   "sexe": "",
+   "sexe": "Femme",
    "lignes": 3
   },
   {
@@ -56,7 +56,7 @@
    "scope": "national",
    "arme": "Sabre",
    "cat": "SENIOR",
-   "sexe": "",
+   "sexe": "Femme",
    "lignes": 4
   },
   {
@@ -74,7 +74,7 @@
    "scope": "national",
    "arme": "Épée",
    "cat": "VETERAN",
-   "sexe": "",
+   "sexe": "Femme",
    "lignes": 1
   },
   {
@@ -92,7 +92,7 @@
    "scope": "national",
    "arme": "Épée",
    "cat": "VETERAN",
-   "sexe": "",
+   "sexe": "Femme",
    "lignes": 1
   },
   {
@@ -124,132 +124,6 @@
   },
   {
    "url": "https://www.ffescrime.fr/fiche-classements/1464",
-   "title": "Classement National Individuel - Sabre Homme Vétéran 3",
-   "scope": "national",
-   "arme": "Sabre",
-   "cat": "VETERAN",
-   "sexe": "Homme",
-   "lignes": 1
-  },
-  {
-   "url": "https://www.ffescrime.fr/fiche-classements/1419/",
-   "title": "Classement National Individuel - Epée Dame M17",
-   "scope": "national",
-   "arme": "Épée",
-   "cat": "M17",
-   "sexe": "",
-   "lignes": 3
-  },
-  {
-   "url": "https://www.ffescrime.fr/fiche-classements/1420/",
-   "title": "Classement National Individuel - Epée Homme M17",
-   "scope": "national",
-   "arme": "Épée",
-   "cat": "M17",
-   "sexe": "Homme",
-   "lignes": 1
-  },
-  {
-   "url": "https://www.ffescrime.fr/fiche-classements/1426/",
-   "title": "Classement National Individuel - Epée Homme M20",
-   "scope": "national",
-   "arme": "Épée",
-   "cat": "M20",
-   "sexe": "Homme",
-   "lignes": 3
-  },
-  {
-   "url": "https://www.ffescrime.fr/fiche-classements/1431/",
-   "title": "Classement National Individuel - Epée Dame Senior",
-   "scope": "national",
-   "arme": "Épée",
-   "cat": "SENIOR",
-   "sexe": "",
-   "lignes": 3
-  },
-  {
-   "url": "https://www.ffescrime.fr/fiche-classements/1432/",
-   "title": "Classement National Individuel - Epée Homme Senior",
-   "scope": "national",
-   "arme": "Épée",
-   "cat": "SENIOR",
-   "sexe": "Homme",
-   "lignes": 8
-  },
-  {
-   "url": "https://www.ffescrime.fr/fiche-classements/1435/",
-   "title": "Classement National Individuel - Sabre Dame Senior",
-   "scope": "national",
-   "arme": "Sabre",
-   "cat": "SENIOR",
-   "sexe": "",
-   "lignes": 4
-  },
-  {
-   "url": "https://www.ffescrime.fr/fiche-classements/1436/",
-   "title": "Classement National Individuel - Sabre Homme Senior",
-   "scope": "national",
-   "arme": "Sabre",
-   "cat": "SENIOR",
-   "sexe": "Homme",
-   "lignes": 7
-  },
-  {
-   "url": "https://www.ffescrime.fr/fiche-classements/1437/",
-   "title": "Classement National Individuel - Epée Dame Vétéran 1",
-   "scope": "national",
-   "arme": "Épée",
-   "cat": "VETERAN",
-   "sexe": "",
-   "lignes": 1
-  },
-  {
-   "url": "https://www.ffescrime.fr/fiche-classements/1442/",
-   "title": "Classement National Individuel - Sabre Homme Vétéran 1",
-   "scope": "national",
-   "arme": "Sabre",
-   "cat": "VETERAN",
-   "sexe": "Homme",
-   "lignes": 1
-  },
-  {
-   "url": "https://www.ffescrime.fr/fiche-classements/1443/",
-   "title": "Classement National Individuel - Epée Dame Vétéran 2",
-   "scope": "national",
-   "arme": "Épée",
-   "cat": "VETERAN",
-   "sexe": "",
-   "lignes": 1
-  },
-  {
-   "url": "https://www.ffescrime.fr/fiche-classements/1444/",
-   "title": "Classement National Individuel - Epée Homme Vétéran 2",
-   "scope": "national",
-   "arme": "Épée",
-   "cat": "VETERAN",
-   "sexe": "Homme",
-   "lignes": 4
-  },
-  {
-   "url": "https://www.ffescrime.fr/fiche-classements/1448/",
-   "title": "Classement National Individuel - Sabre Homme Vétéran 2",
-   "scope": "national",
-   "arme": "Sabre",
-   "cat": "VETERAN",
-   "sexe": "Homme",
-   "lignes": 2
-  },
-  {
-   "url": "https://www.ffescrime.fr/fiche-classements/1450/",
-   "title": "Classement National Individuel - Epée Homme Vétéran 3",
-   "scope": "national",
-   "arme": "Épée",
-   "cat": "VETERAN",
-   "sexe": "Homme",
-   "lignes": 1
-  },
-  {
-   "url": "https://www.ffescrime.fr/fiche-classements/1464/",
    "title": "Classement National Individuel - Sabre Homme Vétéran 3",
    "scope": "national",
    "arme": "Sabre",
@@ -356,6 +230,6 @@
    "clubAvecFiltre": 3
   }
  ],
- "clubDansHtml": 28,
+ "clubDansHtml": 14,
  "fichesTrouvees": 4928
 }
