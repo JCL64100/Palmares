@@ -1,0 +1,11 @@
+INSTALLATION (GitHub Desktop)
+1. Copier dans le dossier du dépôt palmares-bo-escrime (à côté de index.html) :
+   - le dossier .github (dossier caché : Ctrl+Maj+. sur Mac / Afficher les éléments masqués sur Windows)
+   - le dossier scripts
+   - classements.json
+   - le nouveau index.html
+2. GitHub Desktop : Commit to main, puis Push origin.
+3. Sur github.com > dépôt > onglet Actions : si un bouton « I understand my workflows, enable them » apparaît, cliquer.
+4. Actions > « Classements FFE (hebdo) » > Run workflow (premier lancement à la main).
+5. Après ~2 min, github.com contient classements.json et classements-rapport.json. Envoyez-moi le rapport : j'ajuste l'analyse si besoin.
+Ensuite le robot tourne tout seul chaque lundi. Dans GitHub Desktop, faire « Fetch origin » pour récupérer ses mises à jour avant de re-pousser.
