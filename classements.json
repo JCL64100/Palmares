@@ -1,5 +1,1605 @@
 {
- "updated": "",
- "entries": [],
- "note": "Aucune ligne trouvée le 2026-11-29 — données précédentes conservées"
+ "updated": "2026-11-29",
+ "entries": [
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1419",
+   "title": "Classement National Individuel - Epée Dame M17",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "M17",
+   "sexe": "",
+   "nom": "ESPIN Louise",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 281,
+   "points": 586,
+   "tkey": "espin louise",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 281,
+     "points": 586
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1419",
+   "title": "Classement National Individuel - Epée Dame M17",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "M17",
+   "sexe": "",
+   "nom": "BORDESSOUL MANCEL Aizea",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 336,
+   "points": 167,
+   "tkey": "aizea bordessoul mancel",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 336,
+     "points": 167
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1419",
+   "title": "Classement National Individuel - Epée Dame M17",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "M17",
+   "sexe": "",
+   "nom": "BLANC Lucille",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 340,
+   "points": 151,
+   "tkey": "blanc lucille",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 340,
+     "points": 151
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1420",
+   "title": "Classement National Individuel - Epée Homme M17",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "M17",
+   "sexe": "Homme",
+   "nom": "SCHULZ Gabriel",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 464,
+   "points": 229,
+   "tkey": "gabriel schulz",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 464,
+     "points": 229
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1426",
+   "title": "Classement National Individuel - Epée Homme M20",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "M20",
+   "sexe": "Homme",
+   "nom": "DELBECQUE Mathis",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 99,
+   "points": 9807,
+   "tkey": "delbecque mathis",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 99,
+     "points": 9807
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1426",
+   "title": "Classement National Individuel - Epée Homme M20",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "M20",
+   "sexe": "Homme",
+   "nom": "BARGETZI Noé",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 203,
+   "points": 4179,
+   "tkey": "bargetzi noe",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 203,
+     "points": 4179
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1426",
+   "title": "Classement National Individuel - Epée Homme M20",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "M20",
+   "sexe": "Homme",
+   "nom": "BARGETZI Louis",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 253,
+   "points": 2826,
+   "tkey": "bargetzi louis",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 253,
+     "points": 2826
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1431",
+   "title": "Classement National Individuel - Epée Dame Senior",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "SENIOR",
+   "sexe": "",
+   "nom": "ROUX Morgane",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 440,
+   "points": 741,
+   "tkey": "morgane roux",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 440,
+     "points": 741
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1431",
+   "title": "Classement National Individuel - Epée Dame Senior",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "SENIOR",
+   "sexe": "",
+   "nom": "ROUDAUT Mariana",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 449,
+   "points": 732,
+   "tkey": "mariana roudaut",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 449,
+     "points": 732
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1431",
+   "title": "Classement National Individuel - Epée Dame Senior",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "SENIOR",
+   "sexe": "",
+   "nom": "CANITROT Pascale",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 596,
+   "points": 217,
+   "tkey": "canitrot pascale",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 596,
+     "points": 217
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1432",
+   "title": "Classement National Individuel - Epée Homme Senior",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "GOUBERT Mickael",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 52,
+   "points": 17753,
+   "tkey": "goubert mickael",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 52,
+     "points": 17753
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1432",
+   "title": "Classement National Individuel - Epée Homme Senior",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "GARY Erwin",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 256,
+   "points": 5829,
+   "tkey": "erwin gary",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 256,
+     "points": 5829
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1432",
+   "title": "Classement National Individuel - Epée Homme Senior",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "ODORICO Loukas",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 377,
+   "points": 3246,
+   "tkey": "loukas odorico",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 377,
+     "points": 3246
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1432",
+   "title": "Classement National Individuel - Epée Homme Senior",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "BARGETZI Noé",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 493,
+   "points": 2057,
+   "tkey": "bargetzi noe",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 493,
+     "points": 2057
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1432",
+   "title": "Classement National Individuel - Epée Homme Senior",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "DELBECQUE Mathis",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 687,
+   "points": 1084,
+   "tkey": "delbecque mathis",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 687,
+     "points": 1084
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1432",
+   "title": "Classement National Individuel - Epée Homme Senior",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "BARGETZI Jean Francois",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 727,
+   "points": 1001,
+   "tkey": "bargetzi francois jean",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 727,
+     "points": 1001
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1432",
+   "title": "Classement National Individuel - Epée Homme Senior",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "BARGETZI Louis",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 880,
+   "points": 666,
+   "tkey": "bargetzi louis",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 880,
+     "points": 666
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1432",
+   "title": "Classement National Individuel - Epée Homme Senior",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "MINGAM Frédéric",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 1273,
+   "points": 248,
+   "tkey": "frederic mingam",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 1273,
+     "points": 248
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1435",
+   "title": "Classement National Individuel - Sabre Dame Senior",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "SENIOR",
+   "sexe": "",
+   "nom": "D'HAUTEVILLE Axelle",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 118,
+   "points": 3495,
+   "tkey": "axelle d hauteville",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 118,
+     "points": 3495
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1435",
+   "title": "Classement National Individuel - Sabre Dame Senior",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "SENIOR",
+   "sexe": "",
+   "nom": "BONNEBAIGT Lise",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 123,
+   "points": 3168,
+   "tkey": "bonnebaigt lise",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 123,
+     "points": 3168
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1435",
+   "title": "Classement National Individuel - Sabre Dame Senior",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "SENIOR",
+   "sexe": "",
+   "nom": "LAHON LABORDE Elsa",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 124,
+   "points": 3163,
+   "tkey": "elsa laborde lahon",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 124,
+     "points": 3163
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1435",
+   "title": "Classement National Individuel - Sabre Dame Senior",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "SENIOR",
+   "sexe": "",
+   "nom": "OLIÉ Mathilda",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 126,
+   "points": 2957,
+   "tkey": "mathilda olie",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 126,
+     "points": 2957
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1436",
+   "title": "Classement National Individuel - Sabre Homme Senior",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "HABERER Xavier",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 14,
+   "points": 27441,
+   "tkey": "haberer xavier",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 14,
+     "points": 27441
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1436",
+   "title": "Classement National Individuel - Sabre Homme Senior",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "GUILLERMIC Titouan",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 30,
+   "points": 20465,
+   "tkey": "guillermic titouan",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 30,
+     "points": 20465
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1436",
+   "title": "Classement National Individuel - Sabre Homme Senior",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "PEYCRU OPINEL Horace",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 137,
+   "points": 7237,
+   "tkey": "horace opinel peycru",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 137,
+     "points": 7237
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1436",
+   "title": "Classement National Individuel - Sabre Homme Senior",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "MINGAM Frédéric",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 238,
+   "points": 2433,
+   "tkey": "frederic mingam",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 238,
+     "points": 2433
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1436",
+   "title": "Classement National Individuel - Sabre Homme Senior",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "LAULIE-BORDRY Ioritz",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 256,
+   "points": 2056,
+   "tkey": "bordry ioritz laulie",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 256,
+     "points": 2056
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1436",
+   "title": "Classement National Individuel - Sabre Homme Senior",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "BARGETZI Jean Francois",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 378,
+   "points": 630,
+   "tkey": "bargetzi francois jean",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 378,
+     "points": 630
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1436",
+   "title": "Classement National Individuel - Sabre Homme Senior",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "BOULET Antoine",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 427,
+   "points": 429,
+   "tkey": "antoine boulet",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 427,
+     "points": 429
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1437",
+   "title": "Classement National Individuel - Epée Dame Vétéran 1",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "VETERAN",
+   "sexe": "",
+   "nom": "CANTON-DUBOSCQ Sophie",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 100,
+   "points": 1222,
+   "tkey": "canton duboscq sophie",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 100,
+     "points": 1222
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1442",
+   "title": "Classement National Individuel - Sabre Homme Vétéran 1",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "VETERAN",
+   "sexe": "Homme",
+   "nom": "HABERER Xavier",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 21,
+   "points": 12500,
+   "tkey": "haberer xavier",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 21,
+     "points": 12500
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1443",
+   "title": "Classement National Individuel - Epée Dame Vétéran 2",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "VETERAN",
+   "sexe": "",
+   "nom": "CANITROT Pascale",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 77,
+   "points": 1655,
+   "tkey": "canitrot pascale",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 77,
+     "points": 1655
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1444",
+   "title": "Classement National Individuel - Epée Homme Vétéran 2",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "VETERAN",
+   "sexe": "Homme",
+   "nom": "BARGETZI Jean Francois",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 187,
+   "points": 2340,
+   "tkey": "bargetzi francois jean",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 187,
+     "points": 2340
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1444",
+   "title": "Classement National Individuel - Epée Homme Vétéran 2",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "VETERAN",
+   "sexe": "Homme",
+   "nom": "ALEJANDRO Loïc",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 230,
+   "points": 1154,
+   "tkey": "alejandro loic",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 230,
+     "points": 1154
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1444",
+   "title": "Classement National Individuel - Epée Homme Vétéran 2",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "VETERAN",
+   "sexe": "Homme",
+   "nom": "DARRASSE François",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 232,
+   "points": 1082,
+   "tkey": "darrasse francois",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 232,
+     "points": 1082
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1444",
+   "title": "Classement National Individuel - Epée Homme Vétéran 2",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "VETERAN",
+   "sexe": "Homme",
+   "nom": "SCOHY Philippe",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 327,
+   "points": 0,
+   "tkey": "philippe scohy",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 327,
+     "points": 0
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1448",
+   "title": "Classement National Individuel - Sabre Homme Vétéran 2",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "VETERAN",
+   "sexe": "Homme",
+   "nom": "BARGETZI Jean Francois",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 24,
+   "points": 6940,
+   "tkey": "bargetzi francois jean",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 24,
+     "points": 6940
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1448",
+   "title": "Classement National Individuel - Sabre Homme Vétéran 2",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "VETERAN",
+   "sexe": "Homme",
+   "nom": "JAUVEAU Alban",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 29,
+   "points": 6112,
+   "tkey": "alban jauveau",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 29,
+     "points": 6112
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1450",
+   "title": "Classement National Individuel - Epée Homme Vétéran 3",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "VETERAN",
+   "sexe": "Homme",
+   "nom": "MINGAM Frédéric",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 184,
+   "points": 384,
+   "tkey": "frederic mingam",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 184,
+     "points": 384
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1464",
+   "title": "Classement National Individuel - Sabre Homme Vétéran 3",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "VETERAN",
+   "sexe": "Homme",
+   "nom": "MINGAM Frédéric",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 13,
+   "points": 7584,
+   "tkey": "frederic mingam",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 13,
+     "points": 7584
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1419/",
+   "title": "Classement National Individuel - Epée Dame M17",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "M17",
+   "sexe": "",
+   "nom": "ESPIN Louise",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 281,
+   "points": 586,
+   "tkey": "espin louise",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 281,
+     "points": 586
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1419/",
+   "title": "Classement National Individuel - Epée Dame M17",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "M17",
+   "sexe": "",
+   "nom": "BORDESSOUL MANCEL Aizea",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 336,
+   "points": 167,
+   "tkey": "aizea bordessoul mancel",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 336,
+     "points": 167
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1419/",
+   "title": "Classement National Individuel - Epée Dame M17",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "M17",
+   "sexe": "",
+   "nom": "BLANC Lucille",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 340,
+   "points": 151,
+   "tkey": "blanc lucille",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 340,
+     "points": 151
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1420/",
+   "title": "Classement National Individuel - Epée Homme M17",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "M17",
+   "sexe": "Homme",
+   "nom": "SCHULZ Gabriel",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 464,
+   "points": 229,
+   "tkey": "gabriel schulz",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 464,
+     "points": 229
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1426/",
+   "title": "Classement National Individuel - Epée Homme M20",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "M20",
+   "sexe": "Homme",
+   "nom": "DELBECQUE Mathis",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 99,
+   "points": 9807,
+   "tkey": "delbecque mathis",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 99,
+     "points": 9807
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1426/",
+   "title": "Classement National Individuel - Epée Homme M20",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "M20",
+   "sexe": "Homme",
+   "nom": "BARGETZI Noé",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 203,
+   "points": 4179,
+   "tkey": "bargetzi noe",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 203,
+     "points": 4179
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1426/",
+   "title": "Classement National Individuel - Epée Homme M20",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "M20",
+   "sexe": "Homme",
+   "nom": "BARGETZI Louis",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 253,
+   "points": 2826,
+   "tkey": "bargetzi louis",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 253,
+     "points": 2826
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1431/",
+   "title": "Classement National Individuel - Epée Dame Senior",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "SENIOR",
+   "sexe": "",
+   "nom": "ROUX Morgane",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 440,
+   "points": 741,
+   "tkey": "morgane roux",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 440,
+     "points": 741
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1431/",
+   "title": "Classement National Individuel - Epée Dame Senior",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "SENIOR",
+   "sexe": "",
+   "nom": "ROUDAUT Mariana",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 449,
+   "points": 732,
+   "tkey": "mariana roudaut",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 449,
+     "points": 732
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1431/",
+   "title": "Classement National Individuel - Epée Dame Senior",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "SENIOR",
+   "sexe": "",
+   "nom": "CANITROT Pascale",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 596,
+   "points": 217,
+   "tkey": "canitrot pascale",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 596,
+     "points": 217
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1432/",
+   "title": "Classement National Individuel - Epée Homme Senior",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "GOUBERT Mickael",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 52,
+   "points": 17753,
+   "tkey": "goubert mickael",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 52,
+     "points": 17753
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1432/",
+   "title": "Classement National Individuel - Epée Homme Senior",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "GARY Erwin",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 256,
+   "points": 5829,
+   "tkey": "erwin gary",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 256,
+     "points": 5829
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1432/",
+   "title": "Classement National Individuel - Epée Homme Senior",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "ODORICO Loukas",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 377,
+   "points": 3246,
+   "tkey": "loukas odorico",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 377,
+     "points": 3246
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1432/",
+   "title": "Classement National Individuel - Epée Homme Senior",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "BARGETZI Noé",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 493,
+   "points": 2057,
+   "tkey": "bargetzi noe",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 493,
+     "points": 2057
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1432/",
+   "title": "Classement National Individuel - Epée Homme Senior",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "DELBECQUE Mathis",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 687,
+   "points": 1084,
+   "tkey": "delbecque mathis",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 687,
+     "points": 1084
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1432/",
+   "title": "Classement National Individuel - Epée Homme Senior",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "BARGETZI Jean Francois",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 727,
+   "points": 1001,
+   "tkey": "bargetzi francois jean",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 727,
+     "points": 1001
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1432/",
+   "title": "Classement National Individuel - Epée Homme Senior",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "BARGETZI Louis",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 880,
+   "points": 666,
+   "tkey": "bargetzi louis",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 880,
+     "points": 666
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1432/",
+   "title": "Classement National Individuel - Epée Homme Senior",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "MINGAM Frédéric",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 1273,
+   "points": 248,
+   "tkey": "frederic mingam",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 1273,
+     "points": 248
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1435/",
+   "title": "Classement National Individuel - Sabre Dame Senior",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "SENIOR",
+   "sexe": "",
+   "nom": "D'HAUTEVILLE Axelle",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 118,
+   "points": 3495,
+   "tkey": "axelle d hauteville",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 118,
+     "points": 3495
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1435/",
+   "title": "Classement National Individuel - Sabre Dame Senior",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "SENIOR",
+   "sexe": "",
+   "nom": "BONNEBAIGT Lise",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 123,
+   "points": 3168,
+   "tkey": "bonnebaigt lise",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 123,
+     "points": 3168
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1435/",
+   "title": "Classement National Individuel - Sabre Dame Senior",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "SENIOR",
+   "sexe": "",
+   "nom": "LAHON LABORDE Elsa",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 124,
+   "points": 3163,
+   "tkey": "elsa laborde lahon",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 124,
+     "points": 3163
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1435/",
+   "title": "Classement National Individuel - Sabre Dame Senior",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "SENIOR",
+   "sexe": "",
+   "nom": "OLIÉ Mathilda",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 126,
+   "points": 2957,
+   "tkey": "mathilda olie",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 126,
+     "points": 2957
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1436/",
+   "title": "Classement National Individuel - Sabre Homme Senior",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "HABERER Xavier",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 14,
+   "points": 27441,
+   "tkey": "haberer xavier",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 14,
+     "points": 27441
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1436/",
+   "title": "Classement National Individuel - Sabre Homme Senior",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "GUILLERMIC Titouan",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 30,
+   "points": 20465,
+   "tkey": "guillermic titouan",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 30,
+     "points": 20465
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1436/",
+   "title": "Classement National Individuel - Sabre Homme Senior",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "PEYCRU OPINEL Horace",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 137,
+   "points": 7237,
+   "tkey": "horace opinel peycru",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 137,
+     "points": 7237
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1436/",
+   "title": "Classement National Individuel - Sabre Homme Senior",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "MINGAM Frédéric",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 238,
+   "points": 2433,
+   "tkey": "frederic mingam",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 238,
+     "points": 2433
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1436/",
+   "title": "Classement National Individuel - Sabre Homme Senior",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "LAULIE-BORDRY Ioritz",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 256,
+   "points": 2056,
+   "tkey": "bordry ioritz laulie",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 256,
+     "points": 2056
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1436/",
+   "title": "Classement National Individuel - Sabre Homme Senior",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "BARGETZI Jean Francois",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 378,
+   "points": 630,
+   "tkey": "bargetzi francois jean",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 378,
+     "points": 630
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1436/",
+   "title": "Classement National Individuel - Sabre Homme Senior",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "SENIOR",
+   "sexe": "Homme",
+   "nom": "BOULET Antoine",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 427,
+   "points": 429,
+   "tkey": "antoine boulet",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 427,
+     "points": 429
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1437/",
+   "title": "Classement National Individuel - Epée Dame Vétéran 1",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "VETERAN",
+   "sexe": "",
+   "nom": "CANTON-DUBOSCQ Sophie",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 100,
+   "points": 1222,
+   "tkey": "canton duboscq sophie",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 100,
+     "points": 1222
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1442/",
+   "title": "Classement National Individuel - Sabre Homme Vétéran 1",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "VETERAN",
+   "sexe": "Homme",
+   "nom": "HABERER Xavier",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 21,
+   "points": 12500,
+   "tkey": "haberer xavier",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 21,
+     "points": 12500
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1443/",
+   "title": "Classement National Individuel - Epée Dame Vétéran 2",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "VETERAN",
+   "sexe": "",
+   "nom": "CANITROT Pascale",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 77,
+   "points": 1655,
+   "tkey": "canitrot pascale",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 77,
+     "points": 1655
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1444/",
+   "title": "Classement National Individuel - Epée Homme Vétéran 2",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "VETERAN",
+   "sexe": "Homme",
+   "nom": "BARGETZI Jean Francois",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 187,
+   "points": 2340,
+   "tkey": "bargetzi francois jean",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 187,
+     "points": 2340
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1444/",
+   "title": "Classement National Individuel - Epée Homme Vétéran 2",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "VETERAN",
+   "sexe": "Homme",
+   "nom": "ALEJANDRO Loïc",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 230,
+   "points": 1154,
+   "tkey": "alejandro loic",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 230,
+     "points": 1154
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1444/",
+   "title": "Classement National Individuel - Epée Homme Vétéran 2",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "VETERAN",
+   "sexe": "Homme",
+   "nom": "DARRASSE François",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 232,
+   "points": 1082,
+   "tkey": "darrasse francois",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 232,
+     "points": 1082
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1444/",
+   "title": "Classement National Individuel - Epée Homme Vétéran 2",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "VETERAN",
+   "sexe": "Homme",
+   "nom": "SCOHY Philippe",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 327,
+   "points": 0,
+   "tkey": "philippe scohy",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 327,
+     "points": 0
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1448/",
+   "title": "Classement National Individuel - Sabre Homme Vétéran 2",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "VETERAN",
+   "sexe": "Homme",
+   "nom": "BARGETZI Jean Francois",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 24,
+   "points": 6940,
+   "tkey": "bargetzi francois jean",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 24,
+     "points": 6940
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1448/",
+   "title": "Classement National Individuel - Sabre Homme Vétéran 2",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "VETERAN",
+   "sexe": "Homme",
+   "nom": "JAUVEAU Alban",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 29,
+   "points": 6112,
+   "tkey": "alban jauveau",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 29,
+     "points": 6112
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1450/",
+   "title": "Classement National Individuel - Epée Homme Vétéran 3",
+   "scope": "national",
+   "arme": "Épée",
+   "cat": "VETERAN",
+   "sexe": "Homme",
+   "nom": "MINGAM Frédéric",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 184,
+   "points": 384,
+   "tkey": "frederic mingam",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 184,
+     "points": 384
+    }
+   ]
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1464/",
+   "title": "Classement National Individuel - Sabre Homme Vétéran 3",
+   "scope": "national",
+   "arme": "Sabre",
+   "cat": "VETERAN",
+   "sexe": "Homme",
+   "nom": "MINGAM Frédéric",
+   "club": "BIARRITZ OLYMPIQUE",
+   "rang": 13,
+   "points": 7584,
+   "tkey": "frederic mingam",
+   "hist": [
+    {
+     "d": "2026-11-29",
+     "rang": 13,
+     "points": 7584
+    }
+   ]
+  }
+ ]
 }
