@@ -6,7 +6,7 @@ import fs from 'node:fs';
 const START = 'https://www.ffescrime.fr/classements/';
 const HOST = new URL(START).host;
 const CLUB = new RegExp(process.env.CLUB_RE || 'biarritz', 'i');
-const MAX_PAGES = +(process.env.MAX_PAGES || 500);
+const MAX_PAGES = +(process.env.MAX_PAGES || 800);
 const OUT = 'classements.json', REP = 'classements-rapport.json';
 
 const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -24,7 +24,7 @@ async function get(url) {
   }
 }
 
-const report = { date: new Date().toISOString(), pages: 0, pagesAvecTableau: 0, lignesClub: 0, errors: [], listes: [], exemplesEntetes: [], echantillons: [], fichesTrouvees: 0 };
+const report = { date: new Date().toISOString(), pages: 0, pagesAvecTableau: 0, lignesClub: 0, errors: [], listes: [], exemplesEntetes: [], echantillons: [], htmlAutour: [], clubDansHtml: 0, fichesTrouvees: 0 };
 
 function scopeOf(t) {
   const n = norm(t);
@@ -36,6 +36,32 @@ function scopeOf(t) {
 function armeOf(t) { const n = norm(t); return /sabre/.test(n) ? 'Sabre' : /epee/.test(n) ? 'Épée' : /fleuret/.test(n) ? 'Fleuret' : ''; }
 function catOf(t) { const m = norm(t).match(/\b(m ?9|m ?11|m ?13|m ?15|m ?17|m ?20|senior|v ?[1-4]|vet\w*)\b/); return m ? m[1].replace(/\s/g, '').toUpperCase() : ''; }
 function sexeOf(t) { const n = norm(t); return /dames|femme|feminin|\bf\b/.test(n) ? 'Femme' : /hommes?|messieurs|masculin|\bm\b/.test(n) ? 'Homme' : ''; }
+
+
+// Plan B : le classement n'est pas un <table> (div/li…) → on part de la cellule « club » et on remonte à la ligne.
+function parseGeneric($) {
+  const out = [], done = new Set();
+  $('*').filter((_, el) => $(el).children().length === 0 && CLUB.test($(el).text())).each((_, el) => {
+    let row = $(el), ok = false;
+    for (let i = 0; i < 5; i++) {
+      const p = row.parent(); if (!p.length) break; row = p;
+      const t = clean(row.text());
+      if (t.length > 300) break;
+      const kids = row.children().toArray().map(c => clean($(c).text()));
+      if (kids.length >= 3 && kids.some(c => /^\d{1,5}$/.test(c))) { ok = true; break; }
+    }
+    if (!ok) return;
+    const txt = clean(row.text()); if (done.has(txt)) return; done.add(txt);
+    const cells = row.children().toArray().map(c => clean($(c).text())).filter(Boolean);
+    const ic = cells.findIndex(c => CLUB.test(c));
+    const rang = parseInt(cells.find(c => /^\d+$/.test(c)), 10);
+    const pts = [...cells].reverse().find(c => /^[\d\s.,]+$/.test(c) && c !== String(rang));
+    const nom = cells.slice(0, ic < 0 ? cells.length : ic).filter(c => /[A-Za-zÀ-ÿ]/.test(c)).join(' ');
+    if (!nom || !rang) return;
+    out.push({ nom, club: cells[ic], rang, points: pts == null ? null : parseFloat(pts.replace(/\s/g, '').replace(',', '.')) });
+  });
+  return out;
+}
 
 function parsePage(html, url) {
   const $ = cheerio.load(html);
@@ -63,6 +89,7 @@ function parsePage(html, url) {
       found.push({ nom, club, rang, points: isNaN(pts) ? null : pts });
     }
   });
+  if (!found.length) found.push(...parseGeneric($));
   return { title, found };
 }
 
@@ -74,6 +101,11 @@ while (queue.length && seen.size < MAX_PAGES) {
   report.pages++;
   if (report.echantillons.length < 4 && (url === START || /fiche-classements/.test(url))) { const $d = cheerio.load(html); report.echantillons.push({ url, longueur: html.length, titre: clean($d('title').text()), tables: $d('table').length, liensFiche: (html.match(/fiche-classements\/\d+/g) || []).length, debut: clean($d('body').text()).slice(0, 300) }); }
   const { title, found } = parsePage(html, url);
+  if (/fiche-classements/.test(url)) {
+    const m = html.search(CLUB);
+    if (m >= 0) report.clubDansHtml++;
+    if (report.htmlAutour.length < 3 && (m >= 0 || report.htmlAutour.length < 1)) { const i = m >= 0 ? m : Math.max(0, html.search(/Points/i)); report.htmlAutour.push({ url, trouveClub: m >= 0, extrait: html.slice(Math.max(0, i - 700), i + 500) }); }
+  }
   if (found.length) {
     const liste = { url, title, scope: scopeOf(title + ' ' + url), arme: armeOf(title + ' ' + url), cat: catOf(title), sexe: sexeOf(title) };
     report.listes.push({ ...liste, lignes: found.length });
@@ -91,7 +123,7 @@ while (queue.length && seen.size < MAX_PAGES) {
       if (!seen.has(h.href)) queue.push([h.href, depth + 1]);
     });
   }
-  await sleep(300);
+  await sleep(150);
 }
 
 // historique : on reprend l'ancien fichier
