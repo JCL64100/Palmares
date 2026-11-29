@@ -541,6 +541,31 @@ async function fb(method, path = '', body) {
   if (!r.ok) throw new Error('HTTP ' + r.status);
   return r.json();
 }
+/* ---------- classements FFE (classements.json produit chaque semaine par le robot GitHub) ---------- */
+S.ffe = null;
+async function loadFfe() {
+  try {
+    const r = await fetch('classements.json?v=' + Date.now());
+    if (!r.ok) return;
+    S.ffe = await r.json();
+  } catch (e) {}
+}
+function ffeHtml(key) {
+  if (!S.ffe || !S.ffe.entries || !S.ffe.entries.length) return '';
+  const tk = tkey(String(key).split('|')[1] || ''), es = S.ffe.entries.filter(e => e.tkey === tk);
+  if (!es.length) return '';
+  const SC = { international: 'International', national: 'National', regional: 'Régional', departemental: 'Départemental' };
+  const ord = { international: 0, national: 1, regional: 2, departemental: 3 };
+  es.sort((a, b) => (ord[a.scope] - ord[b.scope]) || (a.title || '').localeCompare(b.title || ''));
+  let h = '<h2>Classements FFE</h2><table class="et"><thead><tr><th>Classement</th><th>Niveau</th><th class="c">Rang</th><th class="c">Points</th><th class="c">Évolution</th></tr></thead><tbody>';
+  es.forEach(e => {
+    const hs = e.hist || [], prev = hs.length > 1 ? hs[hs.length - 2] : null;
+    const ev = !prev ? '<span class="dl eq">–</span>' : e.rang < prev.rang ? `<span class="dl up">▲ +${prev.rang - e.rang}</span>` : e.rang > prev.rang ? `<span class="dl dn">▼ −${e.rang - prev.rang}</span>` : '<span class="dl eq">=</span>';
+    h += `<tr><td>${e.arme ? armeIco(e.arme) + ' ' : ''}${esc(e.title || '')}</td><td>${SC[e.scope] || ''}</td><td class="c"><b>${e.rang}</b><sup>${e.rang === 1 ? 'er' : 'e'}</sup></td><td class="c">${e.points == null ? '–' : esc(String(e.points).replace('.', ','))}</td><td class="c">${ev}</td></tr>`;
+  });
+  return h + `</tbody></table><p class="note">Source : ffescrime.fr · relevé du ${esc(S.ffe.updated || '')} (mis à jour chaque lundi).</p>`;
+}
+
 async function load() {
   try {
     const o = (await fb('GET')) || {};
@@ -549,6 +574,7 @@ async function load() {
     $('view').innerHTML = '<div class="empty">⚠️ Impossible de charger les résultats. Vérifiez la connexion puis rechargez la page.</div>';
     return;
   }
+  loadFfe();
   buildCanon();
   buildPersons();
   buildFilters();
@@ -1072,7 +1098,7 @@ function perfChart(key) {
     g += (r.type === 'equipe')
       ? `<polygon points="${x},${y - 7} ${x + 7},${y} ${x},${y + 7} ${x - 7},${y}" fill="${fill}" stroke="#7a1236" stroke-width="2"/>`
       : `<circle cx="${x}" cy="${y}" r="6" fill="${fill}" stroke="#7a1236" stroke-width="2"/>`;
-    g += `<text x="${x}" y="${y - 11}" text-anchor="middle" font-size="11" font-weight="bold" fill="#7a1236">${est ? '≈' : ''}${p === 1 ? '1er' : p + 'e'}</text></g>`;
+    g += `<text x="${x}" y="${y - 11}" text-anchor="middle" font-size="11" font-weight="bold" fill="#7a1236">${est ? '≈' : ''}${p === 1 ? '1er' : p + 'e'}${surclassSteps(r) ? ' ↑' : ''}</text></g>`;
     // libellé complet : date puis intitulé de la compétition, coupé sur 2 lignes au maximum
     const words = String(r.competition || '').split(/\s+/).filter(Boolean), lines = [''];
     words.forEach(w => { const cur = lines[lines.length - 1]; if (!cur || (cur + ' ' + w).length <= 24 || lines.length >= 2) lines[lines.length - 1] = cur ? cur + ' ' + w : w; else lines.push(w); });
@@ -1082,9 +1108,9 @@ function perfChart(key) {
   g += '</svg>';
   const sc = rows.map(perfW), best = rows[sc.indexOf(Math.max(...sc))];
   const avg = Math.round(sc.reduce((a, b) => a + b, 0) / sc.length);
-  const sum = `<p class="psum">${n} compétition${n > 1 ? 's' : ''} · indice pondéré moyen <b>${avg}</b> · meilleure performance <b>${Math.max(...sc)}</b> (${esc(best.competition || '')}, ${fmtDate(best.date)})</p>`;
+  const sum = `<p class="psum">${n} compétition${n > 1 ? 's' : ''} · indice moyen <b>${avg}</b> · meilleure performance <b>${Math.max(...sc)}</b> (${esc(best.competition || '')}, ${fmtDate(best.date)})</p>`;
   const leg = '<div class="legend"><span><i style="background:#c9a227;border-radius:50%"></i>Or</span><span><i style="background:#b4b6b9;border-radius:50%"></i>Argent</span><span><i style="background:#b0713a;border-radius:50%"></i>Bronze</span><span><i style="background:#fff;border:2px solid #7a1236;border-radius:50%"></i>Autre place</span><span>◆ résultat par équipe</span><span>≈ place estimée d\'après le tour d\'élimination</span></div>';
-  const coefTxt = `<div class="legend"><span>Indice = % de tireurs battus × niveau (Départemental ×${coefTxt1('Départemental')} · Régional ×${coefTxt1('Régional')} · National ×${coefTxt1('National')} · International ×${coefTxt1('International')}) × bonus de surclassement (+15 % par catégorie) · arrondi à l\'entier inférieur</span></div>`;
+  const coefTxt = `<div class="legend"><span><b>Indice</b> = % de tireurs battus × niveau (Départemental ×${coefTxt1('Départemental')} · Régional ×${coefTxt1('Régional')} · National ×${coefTxt1('National')} · International ×${coefTxt1('International')}) × bonus de surclassement, arrondi à l\'entier inférieur</span></div><div class="legend"><span>↑ surclassement : +15 % par catégorie d\'écart (jeunes : classe d\'âge supérieure · vétérans : classe inférieure · seniors : aucun)</span><span>Participants non renseignés : effectif type du niveau</span></div>`;
   return `<div class="pcard"><h3>Évolution des performances par compétition</h3>${chips}<div class="pscroll">${g}</div>${leg}${coefTxt}${sum}</div>`;
 }
 
@@ -1115,6 +1141,7 @@ function ficheHtml(key) {
     kp(t.med, 'Médailles', `<span class="sm">🥇 ${t.g} · 🥈 ${t.s} · 🥉 ${t.b}</span>`) +
     kp(NIVEAUX[hi] || '–', 'Plus haut niveau').replace('<b>', '<b style="font-size:19px;padding:7px 0">') + kp(list.length, list.length > 1 ? 'Saisons' : 'Saison') + '</div>';
 
+  if (person) h += ffeHtml(key);
   h += '<h2>Évolution saison par saison</h2>' + chartSaisons(list);
   h += `<table class="et" style="margin-top:12px"><thead><tr><th>Saison</th><th class="c">Résultats</th><th class="c">🥇</th><th class="c">🥈</th><th class="c">🥉</th><th>Meilleure performance</th><th class="c">Indice</th><th class="c">Évolution</th></tr></thead><tbody>` +
     list.map((x, i) => {
