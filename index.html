@@ -149,6 +149,14 @@ tfoot td{font-weight:bold;background:var(--bg)}
 .ftags{margin-top:8px}
 .ftags .tag{border:1px solid #eadfcc;background:#fdfbf7}
 .chart{width:100%;height:auto;display:block}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.pcard h3{margin:0 0 8px;font-size:16px;color:var(--bordeaux)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.pchips button{border:1px solid var(--bordeaux);background:#fff;color:var(--bordeaux);border-radius:20px;padding:3px 12px;font-size:13px;cursor:pointer}
+.pchips button.on{background:var(--bordeaux);color:#fff}
+.pscroll{overflow-x:auto}
+.pchart{display:block;height:auto}
+.psum{font-size:13px;color:#666;margin:6px 0 0}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#666;justify-content:center;margin-top:4px}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .note{font-size:11.5px;color:#888;margin-top:8px;line-height:1.4}
@@ -622,9 +630,10 @@ function render() {
 
 function viewDetail(rows) {
   rows = sorted(rows);
+  const pc = S.f.sujet ? perfChart(S.f.sujet) : '';
   const cols = S.edit ? 9 : 8;
   const th = (k, l) => `<th class="s" data-sort="${k}">${l}${S.sort.key === k ? (S.sort.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`;
-  let h = `<div class="card"><table class="stack"><thead><tr><th></th>${th('date', 'Date')}${th('nom', 'Tireur / équipe')}${th('type', 'Type')}${th('arme', 'Arme')}<th>Compétition</th><th>Lieu</th>${th('niveau', 'Niveau')}${th('place', 'Résultat')}${S.edit ? '<th></th>' : ''}</tr></thead><tbody>`;
+  let h = pc + `<div class="card"><table class="stack"><thead><tr><th></th>${th('date', 'Date')}${th('nom', 'Tireur / équipe')}${th('type', 'Type')}${th('arme', 'Arme')}<th>Compétition</th><th>Lieu</th>${th('niveau', 'Niveau')}${th('place', 'Résultat')}${S.edit ? '<th></th>' : ''}</tr></thead><tbody>`;
   let ly = null;
   const viaTeamOf = r => r.type === 'equipe' && isPerson(S.f.sujet);   // vu depuis l'historique d'un tireur
   const memHtml = r => (r._m && r._m.length)
@@ -783,7 +792,20 @@ async function uploadPhoto(file) {
 // Indice de performance : classement × niveau de la compétition (1er d'un National = 100)
 const NIV_F = { 'Départemental': .4, 'Régional': .7, 'National': 1, 'International': 1.3 };
 const placePts = p => !(p > 0) ? 0 : p === 1 ? 100 : p === 2 ? 80 : p === 3 ? 65 : Math.max(10, 60 - (p - 4) * 4);
-const perfScore = r => Math.round(placePts(+r.place) * (NIV_F[r.niveau] || .5));
+/* place de référence : la place saisie ; à défaut, le tour d'élimination (« éliminé en 1/16 de finale » = tableau de 32,
+   perdants classés 17e à 32e) donne la place médiane du tour : 1/16 → 25e, 1/8 → 13e, quart → 7e, demi → 4e */
+function pseudoPlace(txt) {
+  const t = norm(txt); if (!t) return 0;
+  const med = n => Math.ceil((3 * n + 1) / 2);      // n = dénominateur du tour (1/n de finale = 2n tireurs)
+  let m = t.match(/(?:1\/)?(\d+)\s*(?:e|eme)?\s*(?:de\s*)?finales?/);
+  if (m && +m[1] >= 2) return med(+m[1]);
+  if (/quarts?\s*(?:de\s*)?finale/.test(t)) return med(4);
+  if (/demi[\s-]*finale/.test(t)) return med(2);
+  m = t.match(/tableau\s*(?:de\s*)?(\d+)/); if (m && +m[1] >= 4) return med(+m[1] / 2);
+  return 0;
+}
+const effPlace = r => +r.place > 0 ? +r.place : pseudoPlace(r.resultat);
+const perfScore = r => Math.round(placePts(effPlace(r)) * (NIV_F[r.niveau] || .5));
 const prevSeason = s => { const m = /^(\d{4})\/(\d{4})$/.exec(s || ''); return m ? (m[1] - 1) + '/' + (m[2] - 1) : ''; };
 const byPerf = (a, b) => perfScore(b) - perfScore(a) || a.date.localeCompare(b.date);
 const todayFr = () => new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -960,6 +982,56 @@ function chartSaisons(list) {
   return s + '</svg><div class="legend"><span><i style="background:#c9a227"></i>Or</span><span><i style="background:#b4b6b9"></i>Argent</span><span><i style="background:#b0713a"></i>Bronze</span><span><i style="background:#7a1236;border-radius:50%"></i>Indice de performance (ligne)</span></div>';
 }
 
+/* évolution de l'indice de performance, compétition par compétition, pour un tireur / une équipe (saisons au choix) */
+S.pf = { key: '', seasons: new Set() };
+function perfChart(key) {
+  const all = S.data.filter(r => hasKey(r, key) && effPlace(r) > 0).sort((a, b) => a.date.localeCompare(b.date));
+  if (!all.length) return '';
+  const seasons = [...new Set(all.map(seasonOf))].sort();
+  if (S.pf.key !== key) {   // nouveau sujet : saison en cours par défaut (sinon la plus récente)
+    const cur = seasonFromDate(new Date().toISOString().slice(0, 10));
+    S.pf = { key, seasons: new Set([seasons.includes(cur) ? cur : seasons[seasons.length - 1]]) };
+  }
+  let sel = seasons.filter(x => S.pf.seasons.has(x)); if (!sel.length) sel = [seasons[seasons.length - 1]];
+  const rows = all.filter(r => sel.includes(seasonOf(r)));
+  const chips = `<div class="pchips">${seasons.map(x => `<button data-act="pseason" data-s="${esc(x)}" class="${sel.includes(x) ? 'on' : ''}">${esc(x)}</button>`).join('')}${seasons.length > 1 ? `<button data-act="pseason" data-s="*" class="${sel.length === seasons.length ? 'on' : ''}">Toutes</button>` : ''}</div>`;
+  const n = rows.length, L = 110, R = 24, T = 30, B = 112, ph = 190;
+  const step = Math.max(58, Math.min(120, 640 / Math.max(n, 1))), W = Math.max(760, L + R + n * step), pw = W - L - R, H = T + ph + B;
+  const yOf = v => T + ph - Math.min(v, 130) / 130 * ph;
+  let g = `<svg viewBox="0 0 ${W} ${H}" style="min-width:${W}px;width:100%" class="pchart" role="img" aria-label="Évolution des performances par compétition">`;
+  [0, 25, 50, 75, 100, 125].forEach(v => { const y = yOf(v); g += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="#eadfcc"/><text x="${L - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="#999">${v}</text>`; });
+  const xs = rows.map((r, i) => L + step * (i + .5));
+  // séparateurs de saison
+  rows.forEach((r, i) => {
+    const sn = seasonOf(r), first = i === 0 || seasonOf(rows[i - 1]) !== sn;
+    if (first) {
+      const last = rows.map(seasonOf).lastIndexOf(sn), x0 = L + step * i, x1 = L + step * (last + 1);
+      if (i > 0) g += `<line x1="${x0}" x2="${x0}" y1="${T - 14}" y2="${T + ph}" stroke="#c9a227" stroke-dasharray="4 4"/>`;
+      g += `<text x="${(x0 + x1) / 2}" y="${T - 14}" text-anchor="middle" font-size="12" font-weight="bold" fill="#9a6b12">${esc(sn)}</text>`;
+    }
+  });
+  const ys = rows.map(r => yOf(perfScore(r)));
+  if (n > 1) g += `<polyline points="${xs.map((x, i) => x + ',' + ys[i]).join(' ')}" fill="none" stroke="#7a1236" stroke-width="2" stroke-opacity=".75"/>`;
+  const MED = { 1: '#c9a227', 2: '#b4b6b9', 3: '#b0713a' };
+  rows.forEach((r, i) => {
+    const x = xs[i], y = ys[i], p = effPlace(r), est = !(+r.place > 0), sc = perfScore(r), fill = MED[p] || '#fff';
+    const tip = `${r.competition || ''} · ${fmtDate(r.date)} · ${r.niveau || ''} · ${r.arme || ''} · place ${est ? '≈ ' : ''}${p}${est ? ' (' + (r.resultat || '') + ')' : ''} · indice ${sc}${r.type === 'equipe' && isPerson(key) ? ' · par équipe' : ''}`;
+    g += `<g><title>${esc(tip)}</title>`;
+    g += (r.type === 'equipe')
+      ? `<polygon points="${x},${y - 7} ${x + 7},${y} ${x},${y + 7} ${x - 7},${y}" fill="${fill}" stroke="#7a1236" stroke-width="2"/>`
+      : `<circle cx="${x}" cy="${y}" r="6" fill="${fill}" stroke="#7a1236" stroke-width="2"/>`;
+    g += `<text x="${x}" y="${y - 11}" text-anchor="middle" font-size="11" font-weight="bold" fill="#7a1236">${est ? '≈' : ''}${p === 1 ? '1er' : p + 'e'}</text></g>`;
+    const lab = (r.date ? fmtDate(r.date).slice(0, 5) + ' · ' : '') + String(r.competition || '').replace(/^(Circuit|Championnats?|Tournoi|Open|Épreuve)\s+/i, '').slice(0, 18);
+    g += `<text transform="translate(${x + 4},${T + ph + 14}) rotate(-38)" text-anchor="end" font-size="11" fill="#555">${esc(lab)}</text>`;
+  });
+  g += '</svg>';
+  const sc = rows.map(perfScore), best = rows[sc.indexOf(Math.max(...sc))];
+  const avg = Math.round(sc.reduce((a, b) => a + b, 0) / sc.length);
+  const sum = `<p class="psum">${n} compétition${n > 1 ? 's' : ''} · indice moyen <b>${avg}</b> · meilleure performance <b>${Math.max(...sc)}</b> (${esc(best.competition || '')}, ${fmtDate(best.date)})</p>`;
+  const leg = '<div class="legend"><span><i style="background:#c9a227;border-radius:50%"></i>Or</span><span><i style="background:#b4b6b9;border-radius:50%"></i>Argent</span><span><i style="background:#b0713a;border-radius:50%"></i>Bronze</span><span><i style="background:#fff;border:2px solid #7a1236;border-radius:50%"></i>Autre place</span><span>◆ résultat par équipe</span><span>≈ place estimée d\'après le tour d\'élimination</span></div>';
+  return `<div class="pcard"><h3>Évolution des performances par compétition</h3>${chips}<div class="pscroll">${g}</div>${leg}${sum}</div>`;
+}
+
 function ficheHtml(key) {
   const rows = S.data.filter(r => hasKey(r, key)).sort((a, b) => a.date.localeCompare(b.date));
   const person = isPerson(key);
@@ -1064,6 +1136,11 @@ $('view').addEventListener('click', async e => {
   const a = e.target.closest('[data-act]'); if (!a) return;
   if (a.dataset.act === 'focus') {
     S.f.sujet = a.dataset.key; $('fSujet').value = S.f.sujet; S.tab = 'detail'; render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else if (a.dataset.act === 'pseason') {
+    const v = a.dataset.s, all = [...new Set(S.data.filter(r => hasKey(r, S.pf.key) && effPlace(r) > 0).map(seasonOf))];
+    if (v === '*') S.pf.seasons = new Set(all);
+    else { const st = new Set(S.pf.seasons); if (st.has(v)) { if (st.size > 1) st.delete(v); } else st.add(v); S.pf.seasons = st; }
+    render();
   } else if (a.dataset.act === 'back') {
     S.f.sujet = ''; $('fSujet').value = ''; S.tab = 'tireurs'; render(); window.scrollTo({ top: 0, behavior: 'smooth' });
   } else if (a.dataset.act === 'fiche') openEdition('fiche', a.dataset.key);
