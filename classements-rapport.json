@@ -1,6 +1,6 @@
 {
- "date": "2026-11-29T13:36:59.154Z",
- "pages": 500,
+ "date": "2026-11-29T14:23:27.337Z",
+ "pages": 800,
  "pagesAvecTableau": 0,
  "lignesClub": 0,
  "errors": [],
@@ -40,5 +40,23 @@
    "debut": "var activePopupDrag = true; Calendrier & Classement Boutique officielle Trouver un club Partenaires Contact Signal fait grave Extranet La Fédération ×Actualités Haut Niveau et équipes de FranceNotre histoire Histoire de la FFELes présidents de la FFENos actionsOrganisation Le siège fédéralNos instan"
   }
  ],
+ "htmlAutour": [
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1029",
+   "trouveClub": false,
+   "extrait": "a href=\"https://dirigeant.escrime-ffe.fr/classements/export/1029/csv\" target=\"_blank\" title=\"Exporter au format CSV\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img src=\"/wp-content/themes/ff-escrime/exalto/picto-csv.png\" width=\"50\" alt=\"CSV\" />\n\t\t\t\t\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\n\n\t\t\t\t\t\t\t</div><!-- /.form__cols form__cols-/-query -->\n\t\t\t\t\t\t</div><!-- /.form__group -->\n\n\t\t\t\t\t</div><!-- /.form__body -->\n\t\t\t\t</form>\n\t\t\t</div><!-- /.form-calendar -->\n\t\t</div><!-- /.section__search -->\n\n\n\n\t\t\n<div class=\"section__table js-load-more  \">\n\t<div class=\"section__table-head\">\n\t\t<ul>\n\t\t\t<li>Rang</li>\n\t\t\t\n\t\t\t\n\t\t\t<li>Nom</li>\n\n\t\t\t<li>Prénom</li>\n\t\t\t\n\t\t\t\n\t\t\t<li>Club</li>\n\n\t\t\t<li>Points</li>\n\t\t\t\n\t\t\t<li></li>\n\t\t</ul>\n\t</div><!-- /.section__table-head -->\n\n\t<div class=\"section__table-rows loaded__wrap\">      \n        \n        \n<div class=\"section__table-row\">\n\t<div class=\"row__title\">\n\t\t<ul data-cla=\"1029\" data-tir=\"168933\">\n\t\t\t<li>\n\t\t\t\t<span class=\"mobile-libelle-detail-classement\">Rang :</span>\n\t\t\t\t1\t\t\t</li>\n\t\t\t\n\t\t\t\n\t\t\t<li>\n\t\t\t\t<span class=\"mobile-libelle-detail-classement\">Nom :</span>\n\t\t\t\tRENAUD\t\t\t</li>\n\n\t\t\t<li>\n\t\t\t\t<span class=\"mobile-libelle-detail-classement\">Prénom"
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1419",
+   "trouveClub": true,
+   "extrait": "\t\t\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"674\" >\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tASPTT GRAND PARIS\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"755\" >\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tASSOCIATION SPORTIVE MANTAISE SECTION ESCRIME\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"209\" >\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tAST ESCRIME BASSIN D&#039;ARCACHON\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"528\" >\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tAUCAMVILLE ESCRIME\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"895\" >\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tAmicale Crau - Alpille d&#039;escrime\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"1386\" >\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tBIARRITZ OLYMPIQUE\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"859\" >\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tBORDEAUX BASTIDE ESCRIME\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"383\" >\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tC.E. ALLIANCE CHARTRAINE\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"238\" >\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tC.E. AUTUNOIS\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"759\" >\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tC.E. DE BAILLY NOISY\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t"
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1420",
+   "trouveClub": true,
+   "extrait": " >\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tAS. O. LE CHESNAY 78\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"235\" >\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tASPTT DIJON ESCRIME\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"674\" >\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tASPTT GRAND PARIS\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"209\" >\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tAST ESCRIME BASSIN D&#039;ARCACHON\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"528\" >\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tAUCAMVILLE ESCRIME\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"780\" >\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tAntony Sport Escrime\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"1386\" >\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tBIARRITZ OLYMPIQUE\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"1237\" >\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tBONDY ACADEMIE SPORT ESCRIME\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"859\" >\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tBORDEAUX BASTIDE ESCRIME\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"897\" >\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tBOURBON ESCRIME CLUB STE MARIE\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"248\" >\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tC.D.E. POINTE A PITRE\t\t\t\t\t\t\t\t\t\t"
+  }
+ ],
+ "clubDansHtml": 28,
  "fichesTrouvees": 4928
 }
