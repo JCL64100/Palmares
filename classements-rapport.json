@@ -1,9 +1,44 @@
 {
- "date": "2026-11-29T12:53:30.213Z",
+ "date": "2026-11-29T13:36:59.154Z",
  "pages": 500,
  "pagesAvecTableau": 0,
  "lignesClub": 0,
  "errors": [],
  "listes": [],
- "exemplesEntetes": []
+ "exemplesEntetes": [],
+ "echantillons": [
+  {
+   "url": "https://www.ffescrime.fr/classements/",
+   "longueur": 600416,
+   "titre": "Classement nationaux - FF Escrime",
+   "tables": 0,
+   "liensFiche": 448,
+   "debut": "var activePopupDrag = true; Calendrier & Classement Boutique officielle Trouver un club Partenaires Contact Signal fait grave Extranet La Fédération ×Actualités Haut Niveau et équipes de FranceNotre histoire Histoire de la FFELes présidents de la FFENos actionsOrganisation Le siège fédéralNos instan"
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1029",
+   "longueur": 143478,
+   "titre": "Fiche classements détails - FF Escrime",
+   "tables": 0,
+   "liensFiche": 1,
+   "debut": "var activePopupDrag = true; Calendrier & Classement Boutique officielle Trouver un club Partenaires Contact Signal fait grave Extranet La Fédération ×Actualités Haut Niveau et équipes de FranceNotre histoire Histoire de la FFELes présidents de la FFENos actionsOrganisation Le siège fédéralNos instan"
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1037",
+   "longueur": 149493,
+   "titre": "Fiche classements détails - FF Escrime",
+   "tables": 0,
+   "liensFiche": 1,
+   "debut": "var activePopupDrag = true; Calendrier & Classement Boutique officielle Trouver un club Partenaires Contact Signal fait grave Extranet La Fédération ×Actualités Haut Niveau et équipes de FranceNotre histoire Histoire de la FFELes présidents de la FFENos actionsOrganisation Le siège fédéralNos instan"
+  },
+  {
+   "url": "https://www.ffescrime.fr/fiche-classements/1040",
+   "longueur": 137459,
+   "titre": "Fiche classements détails - FF Escrime",
+   "tables": 0,
+   "liensFiche": 1,
+   "debut": "var activePopupDrag = true; Calendrier & Classement Boutique officielle Trouver un club Partenaires Contact Signal fait grave Extranet La Fédération ×Actualités Haut Niveau et équipes de FranceNotre histoire Histoire de la FFELes présidents de la FFENos actionsOrganisation Le siège fédéralNos instan"
+  }
+ ],
+ "fichesTrouvees": 4928
 }
