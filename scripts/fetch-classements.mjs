@@ -76,7 +76,7 @@ function parseRows($) {
     all.push(rang);
     if (!CLUB.test(li[iC] || '')) return;
     const pts = parseFloat(String(li[iPt] || '').replace(/\s/g, '').replace(',', '.'));
-    found.push({ nom: clean((li[iN] || '') + ' ' + (li[iP] || '')), club: li[iC], rang, points: isNaN(pts) ? null : pts });
+    found.push({ nom: clean((li[iN] || '') + ' ' + (li[iP] || '')), club: li[iC], tir: $(r).find('ul[data-tir]').first().attr('data-tir') || '', rang, points: isNaN(pts) ? null : pts });
   });
   return { nrows: all.length, found };
 }
@@ -111,6 +111,7 @@ function parsePage(html, url) {
   return { title, found, nrows: pr.nrows, $ };
 }
 
+const stats = { fiches: 0, fichesVides: 0, lignesMax: 0, all: new Map(), nat: new Map() };
 const seen = new Set(), queue = [[START, 0]], entries = [];
 while (queue.length && seen.size < MAX_PAGES) {
   const [url, depth] = queue.shift();
@@ -133,6 +134,13 @@ while (queue.length && seen.size < MAX_PAGES) {
       for (const f of f2.found) if (!have.has(f.rang + '|' + tkey(f.nom))) found.push(f);
       if (report.formulaire.length < 4) report.formulaire.push({ url, method, action: form.attr('action') || '', champ: name, valeur: val, lignesSansFiltre: pg.nrows, lignesAvecFiltre: f2.nrows, clubSansFiltre: pg.found.length, clubAvecFiltre: f2.found.length });
     }
+  }
+  if (/fiche-classements\/\d+/.test(url)) {
+    const ids = new Set(); pg.$('.section__table-row ul[data-tir]').each((_, u) => ids.add(pg.$(u).attr('data-tir')));
+    stats.fiches++; if (!ids.size) stats.fichesVides++;
+    const nat = /national/i.test(title);
+    for (const id of ids) { stats.all.set(id, (stats.all.get(id) || 0) + 1); if (nat) stats.nat.set(id, (stats.nat.get(id) || 0) + 1); }
+    stats.lignesMax = Math.max(stats.lignesMax, pg.nrows);
   }
   if (/fiche-classements/.test(url)) {
     const m = html.search(CLUB);
@@ -158,6 +166,12 @@ while (queue.length && seen.size < MAX_PAGES) {
   }
   await sleep(150);
 }
+
+// statistiques : combien de tireurs ont 1, 2, 3… classements (identifiant FFE du tireur)
+const distrib = m => { const d = {}; for (const n of m.values()) d[n] = (d[n] || 0) + 1; return Object.fromEntries(Object.entries(d).sort((a, b) => a[0] - b[0])); };
+fs.writeFileSync('stats-ffe.json', JSON.stringify({ date: new Date().toISOString().slice(0, 10), fichesLues: stats.fiches, fichesSansLigne: stats.fichesVides, plusLongueListe: stats.lignesMax,
+  tousClassements: { tireurs: stats.all.size, parNombreDeClassements: distrib(stats.all) },
+  classementsNationauxSeulement: { tireurs: stats.nat.size, parNombreDeClassements: distrib(stats.nat) } }, null, 1));
 
 // historique : on reprend l'ancien fichier
 let old = { entries: [] };

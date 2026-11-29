@@ -559,7 +559,8 @@ function ffeHtml(key) {
   const SC = { international: 'International', national: 'National', regional: 'Régional', departemental: 'Départemental' };
   const ord = { international: 0, national: 1, regional: 2, departemental: 3 };
   es.sort((a, b) => (ord[a.scope] - ord[b.scope]) || (a.title || '').localeCompare(b.title || ''));
-  let h = '<h2>Classements FFE</h2><table class="et"><thead><tr><th>Classement</th><th>Niveau</th><th class="c">Rang</th><th class="c">Points</th><th class="c">Évolution</th></tr></thead><tbody>';
+  const ids = [...new Set(es.map(e => e.tir).filter(Boolean))];
+  let h = '<h2>Classements FFE</h2>' + (ids.length ? `<p class="note" style="margin:0 0 8px">Identifiant FFE : <b>${ids.map(esc).join(' · ')}</b></p>` : '') + '<table class="et"><thead><tr><th>Classement</th><th>Niveau</th><th class="c">Rang</th><th class="c">Points</th><th class="c">Évolution</th></tr></thead><tbody>';
   es.forEach(e => {
     const hs = e.hist || [], prev = hs.length > 1 ? hs[hs.length - 2] : null;
     const ev = !prev ? '<span class="dl eq">–</span>' : e.rang < prev.rang ? `<span class="dl up">▲ +${prev.rang - e.rang}</span>` : e.rang > prev.rang ? `<span class="dl dn">▼ −${e.rang - prev.rang}</span>` : '<span class="dl eq">=</span>';
