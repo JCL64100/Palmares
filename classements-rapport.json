@@ -1,8 +1,8 @@
 {
- "date": "2026-11-29T16:15:13.738Z",
- "pages": 450,
+ "date": "2026-11-30T16:35:38.590Z",
+ "pages": 452,
  "pagesAvecTableau": 0,
- "lignesClub": 40,
+ "lignesClub": 39,
  "errors": [],
  "listes": [
   {
@@ -21,7 +21,7 @@
    "arme": "Épée",
    "cat": "M17",
    "sexe": "Homme",
-   "lignes": 1
+   "lignes": 2
   },
   {
    "url": "https://www.ffescrime.fr/fiche-classements/1426",
@@ -39,7 +39,7 @@
    "arme": "Épée",
    "cat": "SENIOR",
    "sexe": "Femme",
-   "lignes": 3
+   "lignes": 2
   },
   {
    "url": "https://www.ffescrime.fr/fiche-classements/1432",
@@ -48,7 +48,7 @@
    "arme": "Épée",
    "cat": "SENIOR",
    "sexe": "Homme",
-   "lignes": 8
+   "lignes": 7
   },
   {
    "url": "https://www.ffescrime.fr/fiche-classements/1435",
@@ -136,10 +136,10 @@
  "echantillons": [
   {
    "url": "https://www.ffescrime.fr/classements/",
-   "longueur": 600416,
+   "longueur": 602374,
    "titre": "Classement nationaux - FF Escrime",
    "tables": 0,
-   "liensFiche": 448,
+   "liensFiche": 450,
    "debut": "var activePopupDrag = true; Calendrier & Classement Boutique officielle Trouver un club Partenaires Contact Signal fait grave Extranet La Fédération ×Actualités Haut Niveau et équipes de FranceNotre histoire Histoire de la FFELes présidents de la FFENos actionsOrganisation Le siège fédéralNos instan"
   },
   {
@@ -191,7 +191,7 @@
    "action": "?",
    "champ": "cla_club",
    "valeur": "1386",
-   "lignesSansFiltre": 358,
+   "lignesSansFiltre": 364,
    "lignesAvecFiltre": 3,
    "clubSansFiltre": 3,
    "clubAvecFiltre": 3
@@ -202,10 +202,10 @@
    "action": "?",
    "champ": "cla_club",
    "valeur": "1386",
-   "lignesSansFiltre": 521,
-   "lignesAvecFiltre": 1,
-   "clubSansFiltre": 1,
-   "clubAvecFiltre": 1
+   "lignesSansFiltre": 539,
+   "lignesAvecFiltre": 2,
+   "clubSansFiltre": 2,
+   "clubAvecFiltre": 2
   },
   {
    "url": "https://www.ffescrime.fr/fiche-classements/1426",
@@ -213,7 +213,7 @@
    "action": "?",
    "champ": "cla_club",
    "valeur": "1386",
-   "lignesSansFiltre": 518,
+   "lignesSansFiltre": 517,
    "lignesAvecFiltre": 3,
    "clubSansFiltre": 3,
    "clubAvecFiltre": 3
@@ -224,12 +224,12 @@
    "action": "?",
    "champ": "cla_club",
    "valeur": "1386",
-   "lignesSansFiltre": 658,
-   "lignesAvecFiltre": 3,
-   "clubSansFiltre": 3,
-   "clubAvecFiltre": 3
+   "lignesSansFiltre": 651,
+   "lignesAvecFiltre": 2,
+   "clubSansFiltre": 2,
+   "clubAvecFiltre": 2
   }
  ],
  "clubDansHtml": 14,
- "fichesTrouvees": 4928
+ "fichesTrouvees": 4950
 }
