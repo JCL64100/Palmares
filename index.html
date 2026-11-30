@@ -157,6 +157,7 @@ tfoot td{font-weight:bold;background:var(--bg)}
 .pscroll{overflow-x:auto}
 .pchart{display:block;height:auto}
 .psum{font-size:13px;color:#666;margin:6px 0 0}
+details.calc{margin:8px 0}details.calc>summary{display:inline-block;cursor:pointer;list-style:none;font-size:12px;font-weight:600;color:#7a1236;border:1px solid #e4dde0;border-radius:999px;padding:4px 12px;background:#fff}details.calc>summary::-webkit-details-marker{display:none}details.calc[open]>summary{background:#faf6f7}details.calc .legend,details.calc p.note{margin-top:8px}@media print{details.calc>summary{display:none}}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#666;justify-content:center;margin-top:4px}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .note{font-size:11.5px;color:#888;margin-top:8px;line-height:1.4}
@@ -823,12 +824,16 @@ async function uploadPhoto(file) {
 /* Indice de performance = % de tireurs battus × coefficient du niveau × bonus de surclassement (arrondi à l'entier inférieur)
    · % battus = (N − place) / (N − 1) × 100, N = participants (champ, ou « sur N » dans le texte, ou effectif type du niveau)
    · coefficient : départemental 0,5 · régional 1 · national 2 · international 3
-   · surclassement : +15 % par catégorie d'écart (jeunes : classe d'âge supérieure ; vétérans : classe inférieure ; seniors : aucun) */
+   · surclassement : bonus par passage de catégorie (voir BONUS_JEUNE / BONUS_VET) */
 const COEF_NIV = { 'Départemental': 0.5, 'Régional': 1, 'National': 2, 'International': 3 };
 const NIV_F = COEF_NIV;
 const EFFECTIF_TYPE = { 'Départemental': 20, 'Régional': 40, 'National': 100, 'International': 150 };
 const EFFECTIF_EQUIPES = { 'Départemental': 6, 'Régional': 12, 'National': 32, 'International': 40 };
-const BONUS_SURCL = 0.15;
+/* bonus de surclassement, par passage de catégorie (cumulatif) : on additionne les marches franchies.
+   jeunes : M9→M11, M11→M13, M13→M15, M15→M17 : +50 % chacune · M17→M20 : +25 % · M20→Senior : +20 %
+   vétérans (tirer dans une catégorie plus jeune) : V1→Senior : +20 % · V2→V1, V3→V2, V4→V3 : +15 % chacune */
+const BONUS_JEUNE = { 1: .5, 2: .5, 3: .5, 4: .5, 5: .25, 6: .2 };     // indexé par le rang de la catégorie atteinte
+const BONUS_VET = { 6: .2, 7: .15, 8: .15, 9: .15 };                  // indexé par le rang de la catégorie atteinte (vers le bas)
 const CAT_JEUNES = ['M9', 'M11', 'M13', 'M15', 'M17', 'M20', 'Senior'];
 /* rang d'âge : M9…M20 = 0…5 · Senior = 6 · V1…V4 = 7…10 · -1 si inconnu (ex. « Vétéran » sans numéro) */
 const catRank = c => {
@@ -870,19 +875,21 @@ function ownCatInfo(r) {   // par tireur et par saison : plus jeune catégorie (
 }
 /* surclassement : avant Senior, tirer dans une classe d'âge supérieure (M15 pour un M13) ;
    vétérans (V1…V4), tirer dans une classe d'âge inférieure (V1 pour un V2) ; pas de surclassement pour les seniors */
-function surclassSteps(r) {
+function surclassSteps(r) {      // renvoie le bonus (0,5 = +50 %)
   if (r.type === 'equipe') return 0;
   const c = catRank(r.categorie), o = ownCatInfo(r);
-  let st = 0;
+  let b = 0;
   if (c >= 0 && o) {
-    if (o.vet) st = c >= 6 ? Math.max(0, o.vet - c) : 0;
-    else st = Math.max(0, c - o.min);
+    if (o.vet) { for (let k = c >= 6 ? c : 99; k < o.vet; k++) b += BONUS_VET[k] || 0; }
+    else for (let k = o.min + 1; k <= c; k++) b += BONUS_JEUNE[k] || 0;
   }
-  if (!st && /surclass/.test(norm(r.resultat))) st = 1;
-  return Math.min(st, 3);
+  if (!b && /surclass/.test(norm(r.resultat)) && c >= 0) {   // catégorie saisie = la sienne, mention « surclassé » : une marche au-dessus
+    b = c < 6 ? (BONUS_JEUNE[c + 1] || 0) : c > 6 ? (BONUS_VET[c - 1] || 0) : 0;
+  }
+  return b;
 }
 const perfBase = r => { const p = effPlace(r); if (!(p > 0)) return 0; const N = Math.max(fieldSize(r), p, 2); return (N - p) / (N - 1) * 100; };
-const perfScore = r => Math.floor(perfBase(r) * (COEF_NIV[r.niveau] ?? 1) * (1 + BONUS_SURCL * surclassSteps(r)));
+const perfScore = r => Math.floor(perfBase(r) * (COEF_NIV[r.niveau] ?? 1) * (1 + surclassSteps(r)));
 const prevSeason = s => { const m = /^(\d{4})\/(\d{4})$/.exec(s || ''); return m ? (m[1] - 1) + '/' + (m[2] - 1) : ''; };
 const byPerf = (a, b) => perfScore(b) - perfScore(a) || a.date.localeCompare(b.date);
 const todayFr = () => new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -1096,7 +1103,7 @@ function perfChart(key) {
   const MED = { 1: '#c9a227', 2: '#b4b6b9', 3: '#b0713a' };
   rows.forEach((r, i) => {
     const x = xs[i], y = ys[i], p = effPlace(r), est = !(+r.place > 0), sc = perfW(r), fill = MED[p] || '#fff';
-    const tip = `${r.competition || ''} · ${fmtDate(r.date)} · ${r.niveau || ''} · ${r.arme || ''} · place ${est ? '≈ ' : ''}${p}${est ? ' (' + (r.resultat || '') + ')' : ''} · sur ${fieldSize(r)}${(parseInt(r.participants, 10) > 1 || /sur\s*\d+/.test(norm(r.resultat))) ? '' : ' (effectif type)'} · niveau ×${coefTxt1(r.niveau)}${surclassSteps(r) ? ' · surclassé +' + Math.round(surclassSteps(r) * BONUS_SURCL * 100) + ' %' : ''} · indice ${sc}${r.type === 'equipe' && isPerson(key) ? ' · par équipe' : ''}`;
+    const tip = `${r.competition || ''} · ${fmtDate(r.date)} · ${r.niveau || ''} · ${r.arme || ''} · place ${est ? '≈ ' : ''}${p}${est ? ' (' + (r.resultat || '') + ')' : ''} · sur ${fieldSize(r)}${(parseInt(r.participants, 10) > 1 || /sur\s*\d+/.test(norm(r.resultat))) ? '' : ' (effectif type)'} · niveau ×${coefTxt1(r.niveau)}${surclassSteps(r) ? ' · surclassé +' + Math.round(surclassSteps(r) * 100) + ' %' : ''} · indice ${sc}${r.type === 'equipe' && isPerson(key) ? ' · par équipe' : ''}`;
     g += `<g><title>${esc(tip)}</title>`;
     g += (r.type === 'equipe')
       ? `<polygon points="${x},${y - 7} ${x + 7},${y} ${x},${y + 7} ${x - 7},${y}" fill="${fill}" stroke="#7a1236" stroke-width="2"/>`
@@ -1113,7 +1120,7 @@ function perfChart(key) {
   const avg = Math.round(sc.reduce((a, b) => a + b, 0) / sc.length);
   const sum = `<p class="psum">${n} compétition${n > 1 ? 's' : ''} · indice moyen <b>${avg}</b> · meilleure performance <b>${Math.max(...sc)}</b> (${esc(best.competition || '')}, ${fmtDate(best.date)})</p>`;
   const leg = '<div class="legend"><span><i style="background:#c9a227;border-radius:50%"></i>Or</span><span><i style="background:#b4b6b9;border-radius:50%"></i>Argent</span><span><i style="background:#b0713a;border-radius:50%"></i>Bronze</span><span><i style="background:#fff;border:2px solid #7a1236;border-radius:50%"></i>Autre place</span><span>◆ résultat par équipe</span><span>≈ place estimée d\'après le tour d\'élimination</span></div>';
-  const coefTxt = `<div class="legend"><span><b>Indice</b> = % de tireurs battus × niveau (Départemental ×${coefTxt1('Départemental')} · Régional ×${coefTxt1('Régional')} · National ×${coefTxt1('National')} · International ×${coefTxt1('International')}) × bonus de surclassement, arrondi à l\'entier inférieur</span></div><div class="legend"><span>↑ surclassement : +15 % par catégorie d\'écart (jeunes : classe d\'âge supérieure · vétérans : classe inférieure · seniors : aucun)</span><span>Participants non renseignés : effectif type du niveau</span></div>`;
+  const coefTxt = `<details class="calc"><summary>ℹ️ Mode de calcul</summary><div class="legend"><span><b>Indice</b> = % de tireurs battus × niveau (Départemental ×${coefTxt1('Départemental')} · Régional ×${coefTxt1('Régional')} · National ×${coefTxt1('National')} · International ×${coefTxt1('International')}) × bonus de surclassement, arrondi à l\'entier inférieur</span></div><div class="legend"><span>↑ surclassement, par passage de catégorie : M13→M15 et M15→M17 +50 % · M17→M20 +25 % · M20→Senior +20 % · V1→Senior +20 % · V2→V1, V3→V2, V4→V3 +15 % (cumulatif)</span><span>Participants non renseignés : effectif type du niveau</span></div></details>`;
   return `<div class="pcard"><h3>Évolution des performances par compétition</h3>${chips}<div class="pscroll">${g}</div>${leg}${coefTxt}${sum}</div>`;
 }
 
@@ -1154,7 +1161,7 @@ function ficheHtml(key) {
         <td>${resLabel(x.best)}<div class="note" style="margin:2px 0 0">${[x.best.competition, x.best.niveau].filter(Boolean).map(esc).join(' · ')}${x.best.type === 'equipe' && person ? ' · par équipe' : ''}${x.best.arme ? ' · ' + armeIco(x.best.arme) : ''}</div></td>
         <td class="c"><b>${x.score}</b></td><td class="c">${ev}</td></tr>`;
     }).join('') + '</tbody></table>';
-  h += '<p class="note">Indice de performance : % de tireurs battus × niveau de la compétition (départemental ×0,5 ; régional ×1 ; national ×2 ; international ×3) × bonus de surclassement (+15 % par catégorie : classe d\'âge supérieure avant Senior, inférieure chez les vétérans). 1er d\'un national = 200. La flèche compare l\'indice de la meilleure performance à celui de la saison précédente.</p>';
+  h += '<details class="calc"><summary>ℹ️ Mode de calcul</summary><p class="note">Indice de performance : % de tireurs battus × niveau de la compétition (départemental ×0,5 ; régional ×1 ; national ×2 ; international ×3) × bonus de surclassement (par passage de catégorie, cumulatif : M13→M15 et M15→M17 +50 % ; M17→M20 +25 % ; M20→Senior +20 % ; V1→Senior +20 % ; V2→V1, V3→V2, V4→V3 +15 %). 1er d\'un national = 200. La flèche compare l\'indice de la meilleure performance à celui de la saison précédente.</p></details>';
 
   const top = rows.filter(r => perfScore(r) > 0).sort(byPerf).slice(0, 5);
   if (top.length) {
